@@ -1,0 +1,80 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace ProyectoProgra.Models
+{
+    [Table("Usuario")]
+    public class Usuario
+    {
+        private string cedula = "";
+
+        private string nombre = "";
+
+        private string cargo = "";
+
+        private DateTime fechaRegistro;
+
+        private string estado = "";
+
+        private string contrasena = "";
+
+        private string confirmacionContrasena = "";
+
+        public Usuario(string cedula, string nombre, string cargo, DateTime fechaRegistro, string estado,
+                       string contrasena, string confirmacionContrasena)
+        {
+            this.Cedula = cedula;
+            this.Nombre = nombre;
+            this.Cargo = cargo;
+            this.FechaRegistro = fechaRegistro;
+            this.Estado = estado;
+            this.Contrasena = contrasena;
+            this.ConfirmacionContrasena = confirmacionContrasena;
+        }
+
+        public Usuario()
+        {
+            this.Cedula = "";
+            this.Nombre = "";
+            this.Cargo = "";
+            this.FechaRegistro = DateTime.Today;
+            this.Estado = "";
+            this.Contrasena = "";
+            this.ConfirmacionContrasena = "";
+        }
+
+        // La cédula es el usuario para iniciar sesión
+        [Key]
+        [Display(Name = "Cédula")]
+        [MaxLength(20, ErrorMessage = "La cédula no puede tener más de 20 caracteres")]
+        [Required(ErrorMessage = "Debe ingresar la cédula")]
+        public string Cedula { get => cedula; set => cedula = value; }
+
+        [MaxLength(100, ErrorMessage = "El nombre no puede tener más de 100 caracteres")]
+        [Required(ErrorMessage = "Debe ingresar el nombre")]
+        public string Nombre { get => nombre; set => nombre = value; }
+
+        [Required(ErrorMessage = "Debe seleccionar el cargo")]
+        public string Cargo { get => cargo; set => cargo = value; }
+
+        [Display(Name = "Fecha de registro")]
+        [DataType(DataType.Date)]
+        [Required(ErrorMessage = "Debe ingresar la fecha de registro")]
+        public DateTime FechaRegistro { get => fechaRegistro; set => fechaRegistro = value; }
+
+        [Required(ErrorMessage = "Debe seleccionar el estado")]
+        public string Estado { get => estado; set => estado = value; }
+
+        [Display(Name = "Contraseña")]
+        [DataType(DataType.Password)]
+        [Required(ErrorMessage = "Debe ingresar la contraseña")]
+        public string Contrasena { get => contrasena; set => contrasena = value; }
+
+        // Solo se usa para validar en el formulario, no se guarda en la base de datos
+        [NotMapped]
+        [Display(Name = "Confirmación de contraseña")]
+        [DataType(DataType.Password)]
+        [Compare("Contrasena", ErrorMessage = "La contraseña y su confirmación no coinciden")]
+        public string ConfirmacionContrasena { get => confirmacionContrasena; set => confirmacionContrasena = value; }
+    }
+}

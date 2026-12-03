@@ -1,0 +1,19 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="text-danger">Error.</h1>
+<h2 class="text-danger">Ocurrió un error al procesar la solicitud.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Id de la solicitud:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<p>Vuelva al inicio e intente de nuevo. Si el error continúa, comuníquese con el administrador del sistema.</p>
+<p>
+    <a asp-controller="Home" asp-action="Index">Volver al inicio</a>
+</p>

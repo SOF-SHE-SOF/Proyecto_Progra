@@ -1,0 +1,56 @@
+@model IEnumerable<ProyectoProgra.Models.CuidadorMagico>
+
+@{
+    ViewData["Title"] = "Cuidadores mágicos";
+    var especialidades = new List<string> { "Aire", "Agua", "Tierra", "Fuego" };
+}
+
+<h1>Cuidadores mágicos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Agregar cuidador</a>
+</p>
+
+<p>
+    Filtrar por especialidad:
+    <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(ViewBag.Especialidad) ? "btn-dark" : "btn-outline-dark")">Todas</a>
+    @foreach (var especialidad in especialidades)
+    {
+        <a asp-action="Index" asp-route-especialidad="@especialidad"
+           class="btn btn-sm @(ViewBag.Especialidad == especialidad ? "btn-dark" : "btn-outline-dark")">@especialidad</a>
+    }
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.IdCuidador)</th>
+            <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+            <th>@Html.DisplayNameFor(model => model.Especialidad)</th>
+            <th>@Html.DisplayNameFor(model => model.AniosExperiencia)</th>
+            <th>@Html.DisplayNameFor(model => model.NivelCertificacion)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(model => item.IdCuidador)</td>
+                <td>@Html.DisplayFor(model => item.Nombre)</td>
+                <td>@Html.DisplayFor(model => item.Especialidad)</td>
+                <td>@Html.DisplayFor(model => item.AniosExperiencia)</td>
+                <td>@Html.DisplayFor(model => item.NivelCertificacion)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdCuidador">Actualizar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.IdCuidador">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p>No hay cuidadores registrados con esa especialidad.</p>
+}
