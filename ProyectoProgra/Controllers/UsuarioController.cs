@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http.Features;
 using ProyectoProgra.Models;
 using ProyectoProgra.Services;
 
@@ -7,6 +8,77 @@ namespace ProyectoProgra.Controllers
     public class UsuarioController : Controller
     {
         private readonly Service service = new Service();
+        private const string ClaveSesion = "CedulaUsuario";
+
+        public ActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Login(AccesoUsuario acceso)
+        {
+            if (!ModelState.IsValid)
+                return View(acceso);
+            if (HttpContext.Features.Get<ISessionFeature>()?.Session == null)
+                return StatusCode(503, "La sesión no está configurada. Contacte al administrador del sistema.");
+
+            try
+            {
+                var usuario = service.login(acceso.Cedula, acceso.Contrasena);
+                HttpContext.Session.Clear();
+                HttpContext.Session.SetString(ClaveSesion, usuario.Cedula);
+                return RedirectToAction("Index", "Home");
+            }
+            catch (InvalidOperationException error)
+            {
+                ModelState.AddModelError(string.Empty, error.Message);
+                return View(acceso);
+            }
+        }
+
+        public ActionResult CambiarContrasena()
+        {
+            if (HttpContext.Features.Get<ISessionFeature>()?.Session == null)
+                return StatusCode(503, "La sesión no está configurada. Contacte al administrador del sistema.");
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString(ClaveSesion)))
+                return RedirectToAction(nameof(Login));
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult CambiarContrasena(CambioContrasena cambio)
+        {
+            if (HttpContext.Features.Get<ISessionFeature>()?.Session == null)
+                return StatusCode(503, "La sesión no está configurada. Contacte al administrador del sistema.");
+            var cedula = HttpContext.Session.GetString(ClaveSesion);
+            if (string.IsNullOrEmpty(cedula))
+                return RedirectToAction(nameof(Login));
+            if (!ModelState.IsValid)
+                return View(cambio);
+            try
+            {
+                service.actualizarContrasena(cedula, cambio.Contrasena);
+                return RedirectToAction("Index", "Home");
+            }
+            catch (InvalidOperationException)
+            {
+                HttpContext.Session.Clear();
+                return RedirectToAction(nameof(Login));
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Salir()
+        {
+            if (HttpContext.Features.Get<ISessionFeature>()?.Session == null)
+                return StatusCode(503, "La sesión no está configurada. Contacte al administrador del sistema.");
+            HttpContext.Session.Clear();
+            return RedirectToAction(nameof(Login));
+        }
 
         public ActionResult Index(string? nombre, string? cargo, string? estado)
         {
