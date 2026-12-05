@@ -51,23 +51,30 @@ namespace ProyectoProgra.Models
         [Display(Name = "Cédula")]
         [MaxLength(20, ErrorMessage = "La cédula no puede tener más de 20 caracteres")]
         [Required(ErrorMessage = "Debe ingresar la cédula")]
+        // Valida que la cédula contenga únicamente dígitos.
+        [RegularExpression(@"^[0-9]+$", ErrorMessage = "La cédula solo debe contener números.")]
         public string Cedula { get => cedula; set => cedula = value; }
 
+        // Nombre del usuario que se muestra en el listado.
         [MaxLength(100, ErrorMessage = "El nombre no puede tener más de 100 caracteres")]
         [Required(ErrorMessage = "Debe ingresar el nombre")]
         public string Nombre { get => nombre; set => nombre = value; }
 
+        // Cargo que identifica la función del usuario.
         [Required(ErrorMessage = "Debe seleccionar el cargo")]
         public string Cargo { get => cargo; set => cargo = value; }
 
+        // Fecha en que se registra el usuario.
         [Display(Name = "Fecha de registro")]
         [DataType(DataType.Date)]
         [Required(ErrorMessage = "Debe ingresar la fecha de registro")]
         public DateTime FechaRegistro { get => fechaRegistro; set => fechaRegistro = value; }
 
+        // El estado indica si el usuario puede ingresar.
         [Required(ErrorMessage = "Debe seleccionar el estado")]
         public string Estado { get => estado; set => estado = value; }
 
+        // La contraseña se utiliza para validar el ingreso.
         [Display(Name = "Contraseña")]
         [DataType(DataType.Password)]
         [Required(ErrorMessage = "Debe ingresar la contraseña")]
