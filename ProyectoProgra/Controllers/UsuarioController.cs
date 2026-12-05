@@ -17,7 +17,7 @@ namespace ProyectoProgra.Controllers
         // Comprueba las credenciales y el estado mediante la región de usuarios de Service.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Login([Bind("Cedula,Contrasena")] Usuario usuario)
+        public ActionResult Login(Usuario usuario)
         {
             ModelState.Remove(nameof(Usuario.Nombre));
             ModelState.Remove(nameof(Usuario.Cargo));
@@ -48,7 +48,7 @@ namespace ProyectoProgra.Controllers
         // Valida la confirmación antes de actualizar la contraseña del usuario indicado.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult CambiarContrasena([Bind("Cedula,Contrasena,ConfirmacionContrasena")] Usuario usuario)
+        public ActionResult CambiarContrasena(Usuario usuario)
         {
             ModelState.Remove(nameof(Usuario.Nombre));
             ModelState.Remove(nameof(Usuario.Cargo));
@@ -71,9 +71,6 @@ namespace ProyectoProgra.Controllers
         // Envía a la vista los usuarios que coinciden con los filtros.
         public ActionResult Index(string? nombre, string? cargo, string? estado)
         {
-            ViewBag.Nombre = nombre;
-            ViewBag.Cargo = cargo;
-            ViewBag.Estado = estado;
             return View(service.mostrarUsuarios(nombre, cargo, estado));
         }
 
@@ -166,14 +163,6 @@ namespace ProyectoProgra.Controllers
                 ModelState.AddModelError(nameof(Usuario.Cargo), "Seleccione un cargo válido.");
             if (usuario.Estado != "Activo" && usuario.Estado != "Inactivo")
                 ModelState.AddModelError(nameof(Usuario.Estado), "Seleccione un estado válido.");
-        }
-
-        // Cierra el contexto de datos cuando termina el controlador.
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing)
-                service.Dispose();
-            base.Dispose(disposing);
         }
     }
 }

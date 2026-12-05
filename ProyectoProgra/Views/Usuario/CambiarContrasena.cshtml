@@ -14,17 +14,20 @@
     </div>
     <div class="mb-3">
         <label asp-for="Contrasena" class="form-label"></label>
-        <input asp-for="Contrasena" type="password" autocomplete="new-password" class="form-control" />
+        <input asp-for="Contrasena" type="password" class="form-control" />
         <span asp-validation-for="Contrasena" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <label asp-for="ConfirmacionContrasena" class="form-label"></label>
-        <input asp-for="ConfirmacionContrasena" type="password" autocomplete="new-password" class="form-control" />
+        <input asp-for="ConfirmacionContrasena" type="password" class="form-control" />
         <span asp-validation-for="ConfirmacionContrasena" class="text-danger"></span>
     </div>
     <button type="submit" class="btn btn-primary">Guardar</button>
-    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    <button type="reset" class="btn btn-secondary">Cancelar</button>
 </form>
+<div>
+    <a asp-action="Index">Volver a la lista</a>
+</div>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }

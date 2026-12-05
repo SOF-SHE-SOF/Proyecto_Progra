@@ -114,7 +114,7 @@ namespace ProyectoProgra.Services
                 consulta = consulta.Where(u => u.Cargo == cargo);
             if (!string.IsNullOrWhiteSpace(estado))
                 consulta = consulta.Where(u => u.Estado == estado);
-            return consulta.OrderBy(u => u.Nombre).ToList();
+            return consulta.ToList();
         }
 
         // Busca por la cédula, que es la clave del usuario.

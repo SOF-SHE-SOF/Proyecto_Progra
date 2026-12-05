@@ -10,30 +10,29 @@
 <form asp-action="Index" method="get" class="row g-3 mb-3">
     <div class="col-md-4">
         <label for="nombre" class="form-label">Nombre</label>
-        <input id="nombre" name="nombre" value="@ViewBag.Nombre" class="form-control" />
+        <input id="nombre" name="nombre" class="form-control" />
     </div>
     <div class="col-md-3">
         <label for="cargo" class="form-label">Cargo</label>
         <select id="cargo" name="cargo" class="form-select">
             <option value="">Todos</option>
-            <option value="Administrador" selected="@(ViewBag.Cargo == "Administrador")">Administrador</option>
-            <option value="Cuidador" selected="@(ViewBag.Cargo == "Cuidador")">Cuidador</option>
-            <option value="Inspector" selected="@(ViewBag.Cargo == "Inspector")">Inspector</option>
+            <option value="Administrador">Administrador</option>
+            <option value="Cuidador">Cuidador</option>
+            <option value="Inspector">Inspector</option>
         </select>
     </div>
     <div class="col-md-3">
         <label for="estado" class="form-label">Estado</label>
         <select id="estado" name="estado" class="form-select">
             <option value="">Todos</option>
-            <option value="Activo" selected="@(ViewBag.Estado == "Activo")">Activo</option>
-            <option value="Inactivo" selected="@(ViewBag.Estado == "Inactivo")">Inactivo</option>
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
         </select>
     </div>
     <div class="col-md-2 align-self-end"><button type="submit" class="btn btn-primary">Filtrar</button></div>
 </form>
 
 @* La lista omite la contraseña y enlaza las operaciones del usuario seleccionado. *@
-<div class="table-responsive">
     <table class="table">
         <thead><tr><th>Cédula</th><th>Nombre</th><th>Cargo</th><th>Fecha de registro</th><th>Estado</th><th>Acciones</th></tr></thead>
         <tbody>
@@ -43,7 +42,7 @@
                 <td>@usuario.Cedula</td>
                 <td>@usuario.Nombre</td>
                 <td>@usuario.Cargo</td>
-                <td>@usuario.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                <td>@Html.DisplayFor(modelItem => usuario.FechaRegistro)</td>
                 <td>@usuario.Estado</td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@usuario.Cedula">Actualizar</a> |
@@ -53,8 +52,3 @@
         }
         </tbody>
     </table>
-</div>
-@if (!Model.Any())
-{
-    <p>No hay usuarios que coincidan con los filtros.</p>
-}
