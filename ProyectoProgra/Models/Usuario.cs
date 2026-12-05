@@ -74,6 +74,7 @@ namespace ProyectoProgra.Models
         [NotMapped]
         [Display(Name = "Confirmación de contraseña")]
         [DataType(DataType.Password)]
+        [Required(ErrorMessage = "Debe confirmar la contraseña")]
         [Compare("Contrasena", ErrorMessage = "La contraseña y su confirmación no coinciden")]
         public string ConfirmacionContrasena { get => confirmacionContrasena; set => confirmacionContrasena = value; }
     }
