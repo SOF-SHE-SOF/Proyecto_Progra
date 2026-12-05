@@ -3,7 +3,7 @@
     ViewData["Title"] = "Iniciar sesión";
 }
 
-@* En Zara4 se oculta el menú mientras se muestra el formulario de ingreso. *@
+@* Como en Zara4, se oculta el menú; important prevalece sobre la clase de Bootstrap que lo muestra en pantallas grandes. *@
 <script>
     document.getElementById("menu").style.setProperty("display", "none", "important");
 </script>
@@ -25,5 +25,5 @@
     <button type="submit" class="btn btn-primary">Ingresar</button>
 </form>
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
