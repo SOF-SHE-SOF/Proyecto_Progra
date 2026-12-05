@@ -128,6 +128,7 @@ namespace ProyectoProgra.Services
             usuarioBuscado.Cargo = usuario.Cargo;
             usuarioBuscado.FechaRegistro = usuario.FechaRegistro;
             usuarioBuscado.Estado = usuario.Estado;
+            usuarioBuscado.ConfirmacionContrasena = usuarioBuscado.Contrasena;
             SaveChanges();
         }
 
@@ -135,6 +136,7 @@ namespace ProyectoProgra.Services
         {
             var usuarioBuscado = buscarUsuario(cedula);
             usuarioBuscado.Contrasena = contrasena;
+            usuarioBuscado.ConfirmacionContrasena = contrasena;
             SaveChanges();
         }
 
