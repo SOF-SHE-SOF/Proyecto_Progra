@@ -95,7 +95,63 @@ namespace ProyectoProgra.Services
         #endregion
 
         #region Metodos del usuario
-        // Integrante 1
+        public void agregarUsuario(Usuario usuario)
+        {
+            if (usuarios.Any(u => u.Cedula == usuario.Cedula))
+                throw new InvalidOperationException("Ya existe un usuario con esa cédula.");
+            usuarios.Add(usuario);
+            SaveChanges();
+        }
+
+        public List<Usuario> mostrarUsuarios(string? nombre, string? cargo, string? estado)
+        {
+            var consulta = usuarios.AsQueryable();
+            if (!string.IsNullOrWhiteSpace(nombre))
+                consulta = consulta.Where(u => u.Nombre.Contains(nombre));
+            if (!string.IsNullOrWhiteSpace(cargo))
+                consulta = consulta.Where(u => u.Cargo == cargo);
+            if (!string.IsNullOrWhiteSpace(estado))
+                consulta = consulta.Where(u => u.Estado == estado);
+            return consulta.OrderBy(u => u.Nombre).ToList();
+        }
+
+        public Usuario buscarUsuario(string cedula)
+        {
+            return usuarios.FirstOrDefault(u => u.Cedula == cedula)
+                ?? throw new InvalidOperationException("No se encontró el usuario.");
+        }
+
+        public void actualizarUsuario(Usuario usuario)
+        {
+            var usuarioBuscado = buscarUsuario(usuario.Cedula);
+            usuarioBuscado.Nombre = usuario.Nombre;
+            usuarioBuscado.Cargo = usuario.Cargo;
+            usuarioBuscado.FechaRegistro = usuario.FechaRegistro;
+            usuarioBuscado.Estado = usuario.Estado;
+            SaveChanges();
+        }
+
+        public void actualizarContrasena(string cedula, string contrasena)
+        {
+            var usuarioBuscado = buscarUsuario(cedula);
+            usuarioBuscado.Contrasena = contrasena;
+            SaveChanges();
+        }
+
+        public void eliminarUsuario(Usuario usuario)
+        {
+            usuarios.Remove(usuario);
+            SaveChanges();
+        }
+
+        public Usuario login(string cedula, string contrasena)
+        {
+            var usuario = usuarios.FirstOrDefault(u => u.Cedula == cedula);
+            if (usuario == null || usuario.Estado != "Activo" ||
+                !string.Equals(usuario.Contrasena, contrasena, StringComparison.Ordinal))
+                throw new InvalidOperationException("Cédula o contraseña incorrecta, o usuario inactivo.");
+            return usuario;
+        }
         #endregion
     }
 }
