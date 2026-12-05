@@ -4,6 +4,7 @@
 }
 
 <h1>Editar usuario</h1>
+@* La cédula oculta identifica el registro; no se muestra la contraseña. *@
 <form asp-action="Edit" asp-route-id="@Model.Cedula" method="post">
     <input asp-for="Cedula" type="hidden" />
     <partial name="_Datos" model="Model" />

@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ProyectoProgra.Models
 {
+    // Representa los datos de acceso y gestión que se guardan en la tabla Usuario.
     [Table("Usuario")]
     public class Usuario
     {
@@ -20,6 +21,7 @@ namespace ProyectoProgra.Models
 
         private string confirmacionContrasena = "";
 
+        // Permite crear un usuario con todos sus datos, incluidos los de prueba.
         public Usuario(string cedula, string nombre, string cargo, DateTime fechaRegistro, string estado,
                        string contrasena, string confirmacionContrasena)
         {
@@ -32,6 +34,7 @@ namespace ProyectoProgra.Models
             this.ConfirmacionContrasena = confirmacionContrasena;
         }
 
+        // Inicializa los campos para que MVC pueda construir el modelo del formulario.
         public Usuario()
         {
             this.Cedula = "";

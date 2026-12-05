@@ -95,6 +95,7 @@ namespace ProyectoProgra.Services
         #endregion
 
         #region Metodos del usuario
+        // Verifica que la cédula no esté registrada y guarda el usuario en la base.
         public void agregarUsuario(Usuario usuario)
         {
             if (usuarios.Any(u => u.Cedula == usuario.Cedula))
@@ -103,6 +104,7 @@ namespace ProyectoProgra.Services
             SaveChanges();
         }
 
+        // Combina los filtros indicados; si están vacíos devuelve todos los usuarios.
         public List<Usuario> mostrarUsuarios(string? nombre, string? cargo, string? estado)
         {
             var consulta = usuarios.AsQueryable();
@@ -115,12 +117,14 @@ namespace ProyectoProgra.Services
             return consulta.OrderBy(u => u.Nombre).ToList();
         }
 
+        // Busca por la cédula, que es la clave del usuario.
         public Usuario buscarUsuario(string cedula)
         {
             return usuarios.FirstOrDefault(u => u.Cedula == cedula)
                 ?? throw new InvalidOperationException("No se encontró el usuario.");
         }
 
+        // Modifica los datos permitidos y conserva la cédula y la contraseña.
         public void actualizarUsuario(Usuario usuario)
         {
             var usuarioBuscado = buscarUsuario(usuario.Cedula);
@@ -128,10 +132,12 @@ namespace ProyectoProgra.Services
             usuarioBuscado.Cargo = usuario.Cargo;
             usuarioBuscado.FechaRegistro = usuario.FechaRegistro;
             usuarioBuscado.Estado = usuario.Estado;
+            // EF valida también la confirmación no persistida antes de guardar.
             usuarioBuscado.ConfirmacionContrasena = usuarioBuscado.Contrasena;
             SaveChanges();
         }
 
+        // Cambia la contraseña del usuario buscado por cédula.
         public void actualizarContrasena(string cedula, string contrasena)
         {
             var usuarioBuscado = buscarUsuario(cedula);
@@ -140,12 +146,14 @@ namespace ProyectoProgra.Services
             SaveChanges();
         }
 
+        // Elimina el usuario encontrado y guarda el cambio.
         public void eliminarUsuario(Usuario usuario)
         {
             usuarios.Remove(usuario);
             SaveChanges();
         }
 
+        // Autoriza el ingreso solo si existe la cédula, está activa y la contraseña coincide.
         public Usuario login(string cedula, string contrasena)
         {
             var usuario = usuarios.FirstOrDefault(u => u.Cedula == cedula);
