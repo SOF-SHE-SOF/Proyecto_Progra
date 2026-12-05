@@ -1,6 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Http.Features;
-using Microsoft.AspNetCore.Mvc.Filters;
 using ProyectoProgra.Models;
 using ProyectoProgra.Services;
 
@@ -9,92 +7,68 @@ namespace ProyectoProgra.Controllers
     public class UsuarioController : Controller
     {
         private readonly Service service = new Service();
-        private const string ClaveSesion = "CedulaUsuario";
 
-        public override void OnActionExecuting(ActionExecutingContext context)
-        {
-            base.OnActionExecuting(context);
-            if (string.Equals(context.ActionDescriptor.RouteValues["action"], nameof(Login), StringComparison.OrdinalIgnoreCase))
-                return;
-            if (HttpContext.Features.Get<ISessionFeature>()?.Session == null)
-            {
-                context.Result = StatusCode(503, "La sesión no está configurada. Contacte al administrador del sistema.");
-                return;
-            }
-            if (string.IsNullOrEmpty(HttpContext.Session.GetString(ClaveSesion)))
-                context.Result = RedirectToAction(nameof(Login));
-        }
-
+        // Muestra el formulario para ingresar con cédula y contraseña.
         public ActionResult Login()
         {
-            return View();
+            return View(new Usuario());
         }
 
+        // Comprueba las credenciales y el estado mediante la región de usuarios de Service.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Login(AccesoUsuario acceso)
+        public ActionResult Login([Bind("Cedula,Contrasena")] Usuario usuario)
         {
+            ModelState.Remove(nameof(Usuario.Nombre));
+            ModelState.Remove(nameof(Usuario.Cargo));
+            ModelState.Remove(nameof(Usuario.FechaRegistro));
+            ModelState.Remove(nameof(Usuario.Estado));
+            ModelState.Remove(nameof(Usuario.ConfirmacionContrasena));
             if (!ModelState.IsValid)
-                return View(acceso);
-            if (HttpContext.Features.Get<ISessionFeature>()?.Session == null)
-                return StatusCode(503, "La sesión no está configurada. Contacte al administrador del sistema.");
+                return View(usuario);
 
             try
             {
-                var usuario = service.login(acceso.Cedula, acceso.Contrasena);
-                HttpContext.Session.Clear();
-                HttpContext.Session.SetString(ClaveSesion, usuario.Cedula);
+                service.login(usuario.Cedula, usuario.Contrasena);
                 return RedirectToAction("Index", "Home");
             }
             catch (InvalidOperationException error)
             {
                 ModelState.AddModelError(string.Empty, error.Message);
-                return View(acceso);
+                return View(usuario);
             }
         }
 
+        // Abre el formulario para indicar la cédula y la nueva contraseña.
         public ActionResult CambiarContrasena()
         {
-            if (HttpContext.Features.Get<ISessionFeature>()?.Session == null)
-                return StatusCode(503, "La sesión no está configurada. Contacte al administrador del sistema.");
-            if (string.IsNullOrEmpty(HttpContext.Session.GetString(ClaveSesion)))
-                return RedirectToAction(nameof(Login));
-            return View();
+            return View(new Usuario());
         }
 
+        // Valida la confirmación antes de actualizar la contraseña del usuario indicado.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult CambiarContrasena(CambioContrasena cambio)
+        public ActionResult CambiarContrasena([Bind("Cedula,Contrasena,ConfirmacionContrasena")] Usuario usuario)
         {
-            if (HttpContext.Features.Get<ISessionFeature>()?.Session == null)
-                return StatusCode(503, "La sesión no está configurada. Contacte al administrador del sistema.");
-            var cedula = HttpContext.Session.GetString(ClaveSesion);
-            if (string.IsNullOrEmpty(cedula))
-                return RedirectToAction(nameof(Login));
+            ModelState.Remove(nameof(Usuario.Nombre));
+            ModelState.Remove(nameof(Usuario.Cargo));
+            ModelState.Remove(nameof(Usuario.FechaRegistro));
+            ModelState.Remove(nameof(Usuario.Estado));
             if (!ModelState.IsValid)
-                return View(cambio);
+                return View(usuario);
             try
             {
-                service.actualizarContrasena(cedula, cambio.Contrasena);
+                service.actualizarContrasena(usuario.Cedula, usuario.Contrasena);
                 return RedirectToAction("Index", "Home");
             }
-            catch (InvalidOperationException)
+            catch (InvalidOperationException error)
             {
-                HttpContext.Session.Clear();
-                return RedirectToAction(nameof(Login));
+                ModelState.AddModelError(string.Empty, error.Message);
+                return View(usuario);
             }
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Salir()
-        {
-            if (HttpContext.Features.Get<ISessionFeature>()?.Session == null)
-                return StatusCode(503, "La sesión no está configurada. Contacte al administrador del sistema.");
-            HttpContext.Session.Clear();
-            return RedirectToAction(nameof(Login));
-        }
-
+        // Envía a la vista los usuarios que coinciden con los filtros.
         public ActionResult Index(string? nombre, string? cargo, string? estado)
         {
             ViewBag.Nombre = nombre;
@@ -103,11 +77,13 @@ namespace ProyectoProgra.Controllers
             return View(service.mostrarUsuarios(nombre, cargo, estado));
         }
 
+        // Abre el formulario para registrar un usuario.
         public ActionResult Create()
         {
             return View(new Usuario());
         }
 
+        // Valida los datos y agrega el usuario mediante Service.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(Usuario usuario)
@@ -128,6 +104,7 @@ namespace ProyectoProgra.Controllers
             }
         }
 
+        // Busca por cédula el usuario que se va a editar.
         public ActionResult Edit(string id)
         {
             if (string.IsNullOrWhiteSpace(id))
@@ -142,6 +119,7 @@ namespace ProyectoProgra.Controllers
             }
         }
 
+        // Actualiza los campos permitidos sin cambiar la cédula ni la contraseña.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(string id, [Bind("Cedula,Nombre,Cargo,FechaRegistro,Estado")] Usuario usuario)
@@ -181,6 +159,7 @@ namespace ProyectoProgra.Controllers
             }
         }
 
+        // Comprueba que cargo y estado pertenezcan a las opciones del enunciado.
         private void ValidarOpciones(Usuario usuario)
         {
             if (usuario.Cargo != "Administrador" && usuario.Cargo != "Cuidador" && usuario.Cargo != "Inspector")
@@ -189,6 +168,7 @@ namespace ProyectoProgra.Controllers
                 ModelState.AddModelError(nameof(Usuario.Estado), "Seleccione un estado válido.");
         }
 
+        // Cierra el contexto de datos cuando termina el controlador.
         protected override void Dispose(bool disposing)
         {
             if (disposing)
