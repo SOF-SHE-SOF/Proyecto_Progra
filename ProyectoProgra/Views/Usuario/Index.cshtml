@@ -44,10 +44,8 @@
                 <td>@usuario.FechaRegistro.ToString("dd/MM/yyyy")</td>
                 <td>@usuario.Estado</td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@usuario.Cedula">Actualizar</a>
-                    <form asp-action="Delete" asp-route-id="@usuario.Cedula" method="post" class="d-inline">
-                        <button type="submit" class="btn btn-link">Eliminar</button>
-                    </form>
+                    <a asp-action="Edit" asp-route-id="@usuario.Cedula">Actualizar</a> |
+                    <a asp-action="Delete" asp-route-id="@usuario.Cedula">Eliminar</a>
                 </td>
             </tr>
         }

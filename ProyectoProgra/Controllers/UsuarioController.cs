@@ -165,8 +165,7 @@ namespace ProyectoProgra.Controllers
             }
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
+        // Busca y elimina el usuario seleccionado, como el Delete de Funcionario en Zara4.
         public ActionResult Delete(string id)
         {
             if (string.IsNullOrWhiteSpace(id))
