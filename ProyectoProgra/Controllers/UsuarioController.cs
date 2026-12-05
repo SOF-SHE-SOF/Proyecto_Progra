@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.Mvc.Filters;
 using ProyectoProgra.Models;
 using ProyectoProgra.Services;
 
@@ -9,6 +10,20 @@ namespace ProyectoProgra.Controllers
     {
         private readonly Service service = new Service();
         private const string ClaveSesion = "CedulaUsuario";
+
+        public override void OnActionExecuting(ActionExecutingContext context)
+        {
+            base.OnActionExecuting(context);
+            if (string.Equals(context.ActionDescriptor.RouteValues["action"], nameof(Login), StringComparison.OrdinalIgnoreCase))
+                return;
+            if (HttpContext.Features.Get<ISessionFeature>()?.Session == null)
+            {
+                context.Result = StatusCode(503, "La sesión no está configurada. Contacte al administrador del sistema.");
+                return;
+            }
+            if (string.IsNullOrEmpty(HttpContext.Session.GetString(ClaveSesion)))
+                context.Result = RedirectToAction(nameof(Login));
+        }
 
         public ActionResult Login()
         {
