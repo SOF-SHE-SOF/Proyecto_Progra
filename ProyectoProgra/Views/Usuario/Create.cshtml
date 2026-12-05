@@ -1,0 +1,29 @@
+@model ProyectoProgra.Models.Usuario
+@{
+    ViewData["Title"] = "Agregar usuario";
+}
+
+<h1>Agregar usuario</h1>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Cedula" class="form-label"></label>
+        <input asp-for="Cedula" class="form-control" />
+        <span asp-validation-for="Cedula" class="text-danger"></span>
+    </div>
+    <partial name="_Datos" model="Model" />
+    <div class="mb-3">
+        <label asp-for="Contrasena" class="form-label"></label>
+        <input asp-for="Contrasena" type="password" autocomplete="new-password" class="form-control" />
+        <span asp-validation-for="Contrasena" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ConfirmacionContrasena" class="form-label"></label>
+        <input asp-for="ConfirmacionContrasena" type="password" autocomplete="new-password" class="form-control" />
+        <span asp-validation-for="ConfirmacionContrasena" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Agregar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
