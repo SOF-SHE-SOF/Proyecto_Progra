@@ -74,6 +74,31 @@ namespace ProyectoProgra.Models
         [Display(Name = "Costo de conservación")]
         public double CostoConservacion { get => costoConservacion; set => costoConservacion = value; }
 
-        // Pendiente (Integrante 2): calcularCostoConservacion()
+        public void calcularCostoConservacion()
+        {
+            double costoHabitat = 0;
+            if (TipoHabitat == "Bosque protegido")
+                costoHabitat = 1000;
+            else if (TipoHabitat == "Reserva acuática")
+                costoHabitat = 1500;
+            else if (TipoHabitat == "Santuario de montaña")
+                costoHabitat = 1200;
+            else if (TipoHabitat == "Desierto mágico")
+                costoHabitat = 1300;
+
+            double costoProteccion = 0;
+            if (NivelProteccion == "Básico")
+                costoProteccion = 500;
+            else if (NivelProteccion == "Reforzado")
+                costoProteccion = 1500;
+            else if (NivelProteccion == "Máximo")
+                costoProteccion = 3000;
+
+            double costoBarreras = 0;
+            if (BarrerasMagicas == "Sí")
+                costoBarreras = 1000;
+
+            CostoConservacion = costoHabitat + costoProteccion + costoBarreras;
+        }
     }
 }
