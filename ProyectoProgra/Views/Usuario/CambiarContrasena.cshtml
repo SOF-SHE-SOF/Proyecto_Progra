@@ -1,0 +1,35 @@
+@model ProyectoProgra.Models.Usuario
+@{
+    ViewData["Title"] = "Cambiar contraseña";
+}
+
+<h1>Cambiar contraseña</h1>
+@* La cédula identifica el usuario cuya contraseña se actualizará. *@
+@* La confirmación debe coincidir con la nueva contraseña antes de guardarla. *@
+<form asp-action="CambiarContrasena" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Cedula" class="form-label"></label>
+        <input asp-for="Cedula" type="number" min="1" max="9223372036854775807"
+               step="1" class="form-control" required />
+        <span asp-validation-for="Cedula" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Contrasena" class="form-label"></label>
+        <input asp-for="Contrasena" type="password" class="form-control" />
+        <span asp-validation-for="Contrasena" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ConfirmacionContrasena" class="form-label"></label>
+        <input asp-for="ConfirmacionContrasena" type="password" class="form-control" />
+        <span asp-validation-for="ConfirmacionContrasena" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <button type="reset" class="btn btn-secondary">Cancelar</button>
+</form>
+<div>
+    <a asp-action="Index">Volver a la lista</a>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,31 @@
+@model ProyectoProgra.Models.Usuario
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+@* Como en Zara4, se oculta el menú; important prevalece sobre la clase de Bootstrap que lo muestra en pantallas grandes. *@
+<script>
+    document.getElementById("menu").style.setProperty("display", "none", "important");
+</script>
+<h2>Iniciar sesión</h2>
+@* El formulario solicita la cédula y la contraseña para validar el ingreso. *@
+<form asp-action="Login" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Cedula" class="form-label"></label>
+        <input asp-for="Cedula" type="number" min="1" max="9223372036854775807"
+               step="1" class="form-control" required />
+        <span asp-validation-for="Cedula" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Contrasena" class="form-label"></label>
+        <input asp-for="Contrasena" type="password" class="form-control" />
+        <span asp-validation-for="Contrasena" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Ingresar</button>
+    <button type="submit" form="cancelar-login" class="btn btn-secondary">Cancelar</button>
+</form>
+<form id="cancelar-login" action="@Url.Action("Login", "Usuario")" method="get"></form>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -20,3 +20,6 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+/* Oculta el botón de Edge para ver la contraseña. */
+input[type="password"]::-ms-reveal { display: none; }

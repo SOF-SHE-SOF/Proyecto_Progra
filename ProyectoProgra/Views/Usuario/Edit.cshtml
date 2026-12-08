@@ -1,0 +1,48 @@
+@model ProyectoProgra.Models.Usuario
+@{
+    ViewData["Title"] = "Editar usuario";
+}
+
+<h1>Editar usuario</h1>
+@* La cédula oculta identifica el registro; no se muestra la contraseña. *@
+<form asp-action="Edit" asp-route-id="@Model.Cedula" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input asp-for="Cedula" type="hidden" />
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Cargo" class="form-label"></label>
+        <select asp-for="Cargo" class="form-select">
+            <option value="">Seleccione un cargo</option>
+            <option>Administrador</option>
+            <option>Cuidador</option>
+            <option>Inspector</option>
+        </select>
+        <span asp-validation-for="Cargo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FechaRegistro" class="form-label"></label>
+        <input asp-for="FechaRegistro" type="date" class="form-control" />
+        <span asp-validation-for="FechaRegistro" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Estado" class="form-label"></label>
+        <select asp-for="Estado" class="form-select">
+            <option value="">Seleccione un estado</option>
+            <option>Activo</option>
+            <option>Inactivo</option>
+        </select>
+        <span asp-validation-for="Estado" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <button type="reset" class="btn btn-secondary">Cancelar</button>
+</form>
+<div>
+    <a asp-action="Index">Volver a la lista</a>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
