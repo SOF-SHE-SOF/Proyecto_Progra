@@ -262,6 +262,13 @@ namespace ProyectoProgra.Controllers
                 ModelState.AddModelError(nameof(CriaturaMagica.TipoAlimentacion), "Seleccione un tipo de alimentación válido.");
             if (criatura.Categoria != categoria)
                 ModelState.AddModelError(nameof(CriaturaMagica.Categoria), "La categoría no corresponde a la criatura.");
+            // Valida también las opciones propias de cada categoría.
+            if (criatura is CriaturaDomestica domestica &&
+                domestica.NivelDocilidad != "Bajo" && domestica.NivelDocilidad != "Medio" && domestica.NivelDocilidad != "Alto")
+                ModelState.AddModelError(nameof(CriaturaDomestica.NivelDocilidad), "Seleccione un nivel de docilidad válido.");
+            if (criatura is CriaturaPeligrosa peligrosa &&
+                peligrosa.RequierePermisoEspecial != "Sí" && peligrosa.RequierePermisoEspecial != "No")
+                ModelState.AddModelError(nameof(CriaturaPeligrosa.RequierePermisoEspecial), "Seleccione una opción de permiso especial válida.");
         }
     }
 }
