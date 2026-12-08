@@ -6,7 +6,7 @@ namespace ProyectoProgra.Models
     // Clase padre: CriaturaDomestica, CriaturaSalvaje y CriaturaPeligrosa heredan de ella
     // y se guardan todas en la misma tabla
     [Table("CriaturaMagica")]
-    public class CriaturaMagica
+    public class CriaturaMagica 
     {
         private string? idCriatura;
 
@@ -100,8 +100,33 @@ namespace ProyectoProgra.Models
         public string CuidadorAsignado { get => cuidadorAsignado; set => cuidadorAsignado = value; }
 
         [Display(Name = "Costo de atención")]
-        public double CostoAtencion { get => costoAtencion; set => costoAtencion = value; }
+        public double CostoAtencion
+        {
+            get => costoAtencion; set => costoAtencion = value;
+        }
 
-        // Pendiente (Integrante 3): calcularCostoAtencion()
+        public void calcularCostoAtencion()
+        {
+            double costo = this.CostoBaseAtencion;
+
+            // Según el tipo de alimentación
+            switch (this.TipoAlimentacion)
+            {
+                case "Herbívora": costo += 100; break;
+                case "Carnívora": costo += 350; break;
+                case "Omnívora": costo += 200; break;
+            }
+
+            // Según el nivel de adaptación
+            if (this.NivelAdaptacion <= 30)
+                costo += 500;
+            else if (this.NivelAdaptacion <= 70)
+                costo += 300;
+            else
+                costo += 150;
+
+            this.CostoAtencion = costo;
+        }
     }
-}
+    }
+

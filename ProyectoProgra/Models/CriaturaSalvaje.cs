@@ -20,7 +20,10 @@ namespace ProyectoProgra.Models
             this.RegionOrigen = "";
         }
 
+    
+
         [Display(Name = "Región de origen")]
+        [Required(ErrorMessage = "Debe ingresar la región de origen")]
         public string RegionOrigen { get => regionOrigen; set => regionOrigen = value; }
     }
 }

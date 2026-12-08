@@ -21,6 +21,7 @@ namespace ProyectoProgra.Models
         }
 
         [Display(Name = "Requiere permiso especial")]
+        [Required(ErrorMessage = "Debe indicar si requiere permiso especial")]
         public string RequierePermisoEspecial { get => requierePermisoEspecial; set => requierePermisoEspecial = value; }
     }
 }

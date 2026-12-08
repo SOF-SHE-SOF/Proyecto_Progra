@@ -21,6 +21,7 @@ namespace ProyectoProgra.Models
         }
 
         [Display(Name = "Nivel de docilidad")]
+        [Required(ErrorMessage = "Debe seleccionar el nivel de docilidad")]
         public string NivelDocilidad { get => nivelDocilidad; set => nivelDocilidad = value; }
     }
 }
