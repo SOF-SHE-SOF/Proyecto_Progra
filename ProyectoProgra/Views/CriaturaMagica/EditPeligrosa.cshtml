@@ -1,0 +1,94 @@
+@model ProyectoProgra.Models.CriaturaPeligrosa
+
+@{
+    ViewData["Title"] = "Actualizar criatura peligrosa";
+}
+
+<h1>Actualizar criatura peligrosa</h1>
+
+<h4>Datos de la criatura @Model.IdCriatura</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="EditPeligrosa">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdCriatura" />
+            <div class="form-group">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Categoria" class="control-label"></label>
+                <input asp-for="Categoria" class="form-control" readonly />
+                <span asp-validation-for="Categoria" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NivelExtincion" class="control-label"></label>
+                <br />
+                <input type="radio" asp-for="NivelExtincion" value="Bajo" /> Bajo
+                <input type="radio" asp-for="NivelExtincion" value="Medio" /> Medio
+                <input type="radio" asp-for="NivelExtincion" value="Alto" /> Alto
+                <br />
+                <span asp-validation-for="NivelExtincion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CostoBaseAtencion" class="control-label"></label>
+                <input asp-for="CostoBaseAtencion" type="number" step="any" class="form-control" />
+                <span asp-validation-for="CostoBaseAtencion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TipoAlimentacion" class="control-label"></label>
+                <select asp-for="TipoAlimentacion" class="form-control">
+                    <option value="">Seleccione una opción</option>
+                    <option value="Herbívora">Herbívora</option>
+                    <option value="Carnívora">Carnívora</option>
+                    <option value="Omnívora">Omnívora</option>
+                </select>
+                <span asp-validation-for="TipoAlimentacion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NivelAdaptacion" class="control-label"></label>
+                <input asp-for="NivelAdaptacion" type="number" min="1" max="100" class="form-control" />
+                <span asp-validation-for="NivelAdaptacion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReservaMagica" class="control-label"></label>
+                <select asp-for="ReservaMagica" class="form-control" asp-items="ViewBag.Reservas">
+                    <option value="">Seleccione una opción</option>
+                </select>
+                <span asp-validation-for="ReservaMagica" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CuidadorAsignado" class="control-label"></label>
+                <select asp-for="CuidadorAsignado" class="form-control" asp-items="ViewBag.Cuidadores">
+                    <option value="">Seleccione una opción</option>
+                </select>
+                <span asp-validation-for="CuidadorAsignado" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RequierePermisoEspecial" class="control-label"></label>
+                <select asp-for="RequierePermisoEspecial" class="form-control">
+                    <option value="">Seleccione una opción</option>
+                    <option value="Sí">Sí</option>
+                    <option value="No">No</option>
+                </select>
+                <span asp-validation-for="RequierePermisoEspecial" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Aceptar" class="btn btn-primary" />
+                <input type="reset" value="Cancelar" class="btn btn-secondary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Volver a la lista</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

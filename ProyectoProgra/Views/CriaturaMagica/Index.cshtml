@@ -1,0 +1,79 @@
+@model IEnumerable<ProyectoProgra.Models.CriaturaMagica>
+
+@{
+    ViewData["Title"] = "Criaturas mágicas";
+    var categorias = new List<string> { "Doméstica", "Salvaje", "Peligrosa" };
+}
+
+<h1>Criaturas mágicas</h1>
+
+<p>
+    Agregar criatura:
+    <a asp-action="CreateDomestica" class="btn btn-primary">Doméstica</a>
+    <a asp-action="CreateSalvaje" class="btn btn-primary">Salvaje</a>
+    <a asp-action="CreatePeligrosa" class="btn btn-primary">Peligrosa</a>
+</p>
+
+<p>
+    Filtrar por categoría:
+    <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(ViewBag.Categoria) ? "btn-dark" : "btn-outline-dark")">Todas</a>
+    @foreach (var categoria in categorias)
+    {
+        <a asp-action="Index" asp-route-categoria="@categoria"
+           class="btn btn-sm @(ViewBag.Categoria == categoria ? "btn-dark" : "btn-outline-dark")">@categoria</a>
+    }
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.IdCriatura)</th>
+            <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+            <th>@Html.DisplayNameFor(model => model.Categoria)</th>
+            <th>@Html.DisplayNameFor(model => model.NivelExtincion)</th>
+            <th>@Html.DisplayNameFor(model => model.TipoAlimentacion)</th>
+            <th>@Html.DisplayNameFor(model => model.NivelAdaptacion)</th>
+            <th>@Html.DisplayNameFor(model => model.ReservaMagica)</th>
+            <th>@Html.DisplayNameFor(model => model.CuidadorAsignado)</th>
+            <th>@Html.DisplayNameFor(model => model.CostoBaseAtencion)</th>
+            <th>@Html.DisplayNameFor(model => model.CostoAtencion)</th>
+            <th>Datos de la categoría</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            string detalle = "";
+            if (item is CriaturaDomestica domestica)
+                detalle = "Docilidad: " + domestica.NivelDocilidad;
+            else if (item is CriaturaSalvaje salvaje)
+                detalle = "Región de origen: " + salvaje.RegionOrigen;
+            else if (item is CriaturaPeligrosa peligrosa)
+                detalle = "Permiso especial: " + peligrosa.RequierePermisoEspecial;
+
+            <tr>
+                <td>@Html.DisplayFor(model => item.IdCriatura)</td>
+                <td>@Html.DisplayFor(model => item.Nombre)</td>
+                <td>@Html.DisplayFor(model => item.Categoria)</td>
+                <td>@Html.DisplayFor(model => item.NivelExtincion)</td>
+                <td>@Html.DisplayFor(model => item.TipoAlimentacion)</td>
+                <td>@Html.DisplayFor(model => item.NivelAdaptacion)</td>
+                <td>@Html.DisplayFor(model => item.ReservaMagica)</td>
+                <td>@Html.DisplayFor(model => item.CuidadorAsignado)</td>
+                <td>@("$" + item.CostoBaseAtencion.ToString("N2"))</td>
+                <td>@("$" + item.CostoAtencion.ToString("N2"))</td>
+                <td>@detalle</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdCriatura">Actualizar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.IdCriatura">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p>No hay criaturas mágicas registradas con esa categoría.</p>
+}
