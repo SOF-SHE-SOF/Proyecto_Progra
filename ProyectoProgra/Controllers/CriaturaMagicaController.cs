@@ -24,18 +24,11 @@ namespace ProyectoProgra.Controllers
         // GET: CriaturaMagicaController
         public ActionResult Index(string categoria)
         {
-            try
-            {
-                ViewBag.Categoria = categoria;
-                if (string.IsNullOrEmpty(categoria))
-                    return View(service.mostrarCriaturas());
-                else
-                    return View(service.filtrarCriaturas(categoria));
-            }
-            catch
-            {
-                return View(new List<CriaturaMagica>());
-            }
+            ViewBag.Categoria = categoria;
+            if (string.IsNullOrEmpty(categoria))
+                return View(service.mostrarCriaturas());
+            else
+                return View(service.filtrarCriaturas(categoria));
         }
 
         // GET: CriaturaMagicaController/CreateDomestica
@@ -57,6 +50,7 @@ namespace ProyectoProgra.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult CreateDomestica(CriaturaDomestica criaturaDomestica)
         {
+            ValidarOpciones(criaturaDomestica, "Doméstica");
             try
             {
                 if (ModelState.IsValid)
@@ -94,6 +88,7 @@ namespace ProyectoProgra.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult CreateSalvaje(CriaturaSalvaje criaturaSalvaje)
         {
+            ValidarOpciones(criaturaSalvaje, "Salvaje");
             try
             {
                 if (ModelState.IsValid)
@@ -131,6 +126,7 @@ namespace ProyectoProgra.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult CreatePeligrosa(CriaturaPeligrosa criaturaPeligrosa)
         {
+            ValidarOpciones(criaturaPeligrosa, "Peligrosa");
             try
             {
                 if (ModelState.IsValid)
@@ -175,6 +171,7 @@ namespace ProyectoProgra.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult EditDomestica(CriaturaDomestica criaturaDomestica)
         {
+            ValidarOpciones(criaturaDomestica, "Doméstica");
             try
             {
                 if (ModelState.IsValid)
@@ -198,6 +195,7 @@ namespace ProyectoProgra.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult EditSalvaje(CriaturaSalvaje criaturaSalvaje)
         {
+            ValidarOpciones(criaturaSalvaje, "Salvaje");
             try
             {
                 if (ModelState.IsValid)
@@ -221,6 +219,7 @@ namespace ProyectoProgra.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult EditPeligrosa(CriaturaPeligrosa criaturaPeligrosa)
         {
+            ValidarOpciones(criaturaPeligrosa, "Peligrosa");
             try
             {
                 if (ModelState.IsValid)
@@ -252,6 +251,17 @@ namespace ProyectoProgra.Controllers
             {
                 return RedirectToAction("Index");
             }
+        }
+
+        // Comprueba las opciones indicadas en el enunciado antes de guardar.
+        private void ValidarOpciones(CriaturaMagica criatura, string categoria)
+        {
+            if (criatura.NivelExtincion != "Bajo" && criatura.NivelExtincion != "Medio" && criatura.NivelExtincion != "Alto")
+                ModelState.AddModelError(nameof(CriaturaMagica.NivelExtincion), "Seleccione un nivel de extinción válido.");
+            if (criatura.TipoAlimentacion != "Herbívora" && criatura.TipoAlimentacion != "Carnívora" && criatura.TipoAlimentacion != "Omnívora")
+                ModelState.AddModelError(nameof(CriaturaMagica.TipoAlimentacion), "Seleccione un tipo de alimentación válido.");
+            if (criatura.Categoria != categoria)
+                ModelState.AddModelError(nameof(CriaturaMagica.Categoria), "La categoría no corresponde a la criatura.");
         }
     }
 }
