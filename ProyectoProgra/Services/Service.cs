@@ -129,6 +129,8 @@ namespace ProyectoProgra.Services
 
         public void eliminarCuidador(CuidadorMagico cuidador)
         {
+            if (criaturas.Any(c => c.CuidadorAsignado == cuidador.Nombre))
+                throw new Exception("No se puede eliminar el cuidador porque tiene criaturas mágicas asignadas");
             cuidadores.Remove(cuidador);
             SaveChanges();
         }
@@ -139,6 +141,9 @@ namespace ProyectoProgra.Services
             if (cuidadorBuscado != null)
             {
                 // El IdCuidador nunca se actualiza, solo se usa para buscar el registro
+                // Si cambia el nombre, se cambia también en las criaturas que tiene asignadas
+                foreach (var criatura in criaturas.Where(c => c.CuidadorAsignado == cuidadorBuscado.Nombre).ToList())
+                    criatura.CuidadorAsignado = cuidador.Nombre;
                 cuidadorBuscado.Nombre = cuidador.Nombre;
                 cuidadorBuscado.Especialidad = cuidador.Especialidad;
                 cuidadorBuscado.AniosExperiencia = cuidador.AniosExperiencia;
@@ -228,72 +233,90 @@ namespace ProyectoProgra.Services
         #endregion
 
         #region Metodos del usuario
-        // Verifica que la cédula no esté registrada y guarda el usuario en la base.
+        public Usuario loginUsuario(string cedula, string contrasena)
+        {
+            var usuarioLogueado = usuarios.FirstOrDefault(u => u.Cedula == cedula);
+            if (usuarioLogueado == null)
+                throw new Exception("El usuario no existe, no se permite el ingreso al sistema");
+            else if (usuarioLogueado.Contrasena != contrasena)
+                throw new Exception("La contraseña es incorrecta, no se permite el ingreso al sistema");
+            else if (usuarioLogueado.Estado != "Activo")
+                throw new Exception("El usuario se encuentra inactivo, no se permite el ingreso al sistema");
+            else
+                return usuarioLogueado;
+        }
+
         public void agregarUsuario(Usuario usuario)
         {
+            // La cédula no se puede repetir porque es el usuario para ingresar
             if (usuarios.Any(u => u.Cedula == usuario.Cedula))
-                throw new InvalidOperationException("Ya existe un usuario con esa cédula.");
+                throw new Exception("Ya existe un usuario con esa cédula");
             usuarios.Add(usuario);
             SaveChanges();
         }
 
-        // Combina los filtros indicados; si están vacíos devuelve todos los usuarios.
-        public List<Usuario> mostrarUsuarios(string? nombre, string? cargo, string? estado)
+        public List<Usuario> mostrarUsuarios()
         {
-            var consulta = usuarios.AsQueryable();
-            if (!string.IsNullOrWhiteSpace(nombre))
-                consulta = consulta.Where(u => u.Nombre.Contains(nombre));
-            if (!string.IsNullOrWhiteSpace(cargo))
-                consulta = consulta.Where(u => u.Cargo == cargo);
-            if (!string.IsNullOrWhiteSpace(estado))
-                consulta = consulta.Where(u => u.Estado == estado);
-            return consulta.ToList();
+            return usuarios.ToList();
         }
 
-        // Busca por la cédula, que es la clave del usuario.
+        public List<Usuario> filtrarUsuarios(string nombre, string cargo, string estado)
+        {
+            var listaUsuarios = usuarios.ToList();
+            if (!string.IsNullOrEmpty(nombre))
+                listaUsuarios = listaUsuarios.Where(u => u.Nombre.ToLower().Contains(nombre.ToLower())).ToList();
+            if (!string.IsNullOrEmpty(cargo))
+                listaUsuarios = listaUsuarios.Where(u => u.Cargo == cargo).ToList();
+            if (!string.IsNullOrEmpty(estado))
+                listaUsuarios = listaUsuarios.Where(u => u.Estado == estado).ToList();
+            return listaUsuarios;
+        }
+
         public Usuario buscarUsuario(string cedula)
         {
-            return usuarios.FirstOrDefault(u => u.Cedula == cedula)
-                ?? throw new InvalidOperationException("No se encontró el usuario.");
+            var usuarioBuscado = usuarios.FirstOrDefault(u => u.Cedula == cedula);
+            if (usuarioBuscado != null)
+                return usuarioBuscado;
+            else throw new Exception("Ese usuario no se encuentra registrado");
         }
 
-        // Modifica los datos permitidos y conserva la cédula y la contraseña.
-        public void actualizarUsuario(Usuario usuario)
-        {
-            var usuarioBuscado = buscarUsuario(usuario.Cedula);
-            usuarioBuscado.Nombre = usuario.Nombre;
-            usuarioBuscado.Cargo = usuario.Cargo;
-            usuarioBuscado.FechaRegistro = usuario.FechaRegistro;
-            usuarioBuscado.Estado = usuario.Estado;
-            // EF valida también la confirmación no persistida antes de guardar.
-            usuarioBuscado.ConfirmacionContrasena = usuarioBuscado.Contrasena;
-            SaveChanges();
-        }
-
-        // Cambia la contraseña del usuario buscado por cédula.
-        public void actualizarContrasena(string cedula, string contrasena)
-        {
-            var usuarioBuscado = buscarUsuario(cedula);
-            usuarioBuscado.Contrasena = contrasena;
-            usuarioBuscado.ConfirmacionContrasena = contrasena;
-            SaveChanges();
-        }
-
-        // Elimina el usuario encontrado y guarda el cambio.
         public void eliminarUsuario(Usuario usuario)
         {
             usuarios.Remove(usuario);
             SaveChanges();
         }
 
-        // Autoriza el ingreso solo si existe la cédula, está activa y la contraseña coincide.
-        public Usuario login(string cedula, string contrasena)
+        public void actualizarUsuario(Usuario usuario)
         {
-            var usuario = usuarios.FirstOrDefault(u => u.Cedula == cedula);
-            if (usuario == null || usuario.Estado != "Activo" ||
-                !string.Equals(usuario.Contrasena, contrasena, StringComparison.Ordinal))
-                throw new InvalidOperationException("Cédula o contraseña incorrecta, o usuario inactivo.");
-            return usuario;
+            var usuarioBuscado = usuarios.FirstOrDefault(u => u.Cedula == usuario.Cedula);
+            if (usuarioBuscado != null)
+            {
+                // La cédula y la contraseña no se actualizan
+                usuarioBuscado.Nombre = usuario.Nombre;
+                usuarioBuscado.Cargo = usuario.Cargo;
+                usuarioBuscado.FechaRegistro = usuario.FechaRegistro;
+                usuarioBuscado.Estado = usuario.Estado;
+                // La confirmación no se guarda en la base, pero debe coincidir para poder guardar
+                usuarioBuscado.ConfirmacionContrasena = usuarioBuscado.Contrasena;
+                SaveChanges();
+            }
+            else throw new Exception("No se encontraron registros de ese usuario");
+        }
+
+        public void actualizarContrasena(string cedula, string contrasena, string confirmacionContrasena)
+        {
+            if (string.IsNullOrEmpty(contrasena))
+                throw new Exception("Debe ingresar la contraseña");
+            if (contrasena != confirmacionContrasena)
+                throw new Exception("La contraseña y su confirmación no coinciden");
+            var usuarioBuscado = usuarios.FirstOrDefault(u => u.Cedula == cedula);
+            if (usuarioBuscado != null)
+            {
+                usuarioBuscado.Contrasena = contrasena;
+                usuarioBuscado.ConfirmacionContrasena = confirmacionContrasena;
+                SaveChanges();
+            }
+            else throw new Exception("Ese usuario no se encuentra registrado");
         }
         #endregion
 

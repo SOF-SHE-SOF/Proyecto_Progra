@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
+using ProyectoProgra.Filtros;
 using ProyectoProgra.Models;
 using ProyectoProgra.Services;
 
 namespace ProyectoProgra.Controllers
 {
+    [ValidarSesion]
     public class ReservaController : Controller
     {
         private Service service;

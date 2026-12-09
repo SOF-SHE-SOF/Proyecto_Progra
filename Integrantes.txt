@@ -1,0 +1,10 @@
+Universidad Latina de Costa Rica
+BIS10 - Programación IV
+Profesora: Adriana Stephanie Rubio Escobar
+Proyecto: Registro de Criaturas Mágicas
+
+Integrantes del grupo:
+- Sherry Sofía Avalos Aburto
+- David Jesús Cerdas Pérez
+- Jimena Jimenez Araya
+- Jerson Wynter Williamson

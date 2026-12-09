@@ -2,8 +2,22 @@
     ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Registro de Criaturas Mágicas</h1>
-    <p>Departamento de Regulación y Control de Criaturas Mágicas del Ministerio de Magia.</p>
-    <p>Administre las reservas, las criaturas, los cuidadores, las inspecciones y los usuarios desde el menú.</p>
+<div class="portada">
+    <div>
+        <h1>Registro de Criaturas Mágicas</h1>
+        <p>Departamento de Regulación y Control de Criaturas Mágicas del Ministerio de Magia.</p>
+        <p>Administre las reservas, las criaturas, los cuidadores, las inspecciones y los usuarios.</p>
+    </div>
+    <div>
+        <img src="~/img/portada-dia.svg" class="solo-dia" alt="Sello del guardián con alas" />
+        <img src="~/img/portada-noche.svg" class="solo-noche" alt="Sello del guardián con alas" />
+    </div>
+</div>
+
+<div class="modulos">
+    <a asp-controller="Reserva" asp-action="Index">Reservas</a>
+    <a asp-controller="CriaturaMagica" asp-action="Index">Criaturas mágicas</a>
+    <a asp-controller="CuidadorMagico" asp-action="Index">Cuidadores mágicos</a>
+    <a asp-controller="Inspeccion" asp-action="Index">Inspecciones</a>
+    <a asp-controller="Usuario" asp-action="Index">Usuarios</a>
 </div>

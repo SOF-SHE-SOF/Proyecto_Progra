@@ -1,25 +1,397 @@
-html {
-  font-size: 14px;
+/* Estilo propio del proyecto: "Sello del guardián" (art déco, esmeralda y champán)
+   El modo claro y el oscuro se cambian con el atributo data-bs-theme de la etiqueta <html> */
+
+/* Colores del modo claro */
+:root,
+[data-bs-theme=light] {
+  --fondo: #ffffff;
+  --fondo-suave: #eef4f1;
+  --tarjeta: #ffffff;
+  --texto: #14231f;
+  --texto-suave: #5c6e69;
+  --borde: #d6e2de;
+  --primario: #0f5c4c;
+  --primario-hover: #0b4a3d;
+  --texto-primario: #ffffff;
+  --acento: #b8975a;
+  --menu: #0f5c4c;
+  --texto-menu: #f3ead2;
+  --fuente-titulos: 'Poiret One', 'Josefin Sans', sans-serif;
+  --fuente-texto: 'Josefin Sans', 'Segoe UI', sans-serif;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+/* Colores del modo oscuro */
+[data-bs-theme=dark] {
+  --fondo: #0a1512;
+  --fondo-suave: #10201b;
+  --tarjeta: #10201b;
+  --texto: #e9efe9;
+  --texto-suave: #93a8a1;
+  --borde: #1f3a33;
+  --primario: #d4b878;
+  --primario-hover: #e3c98e;
+  --texto-primario: #0b1411;
+  --acento: #d4b878;
+  --menu: #060e0c;
+  --texto-menu: #efe3c4;
 }
 
 html {
   position: relative;
   min-height: 100%;
+  font-size: 16px;
 }
 
 body {
-  margin-bottom: 60px;
+  margin-bottom: 70px;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  --bs-body-bg: var(--fondo);
+  --bs-body-color: var(--texto);
+  --bs-border-color: var(--borde);
 }
 
-/* Oculta el botón de Edge para ver la contraseña. */
-input[type="password"]::-ms-reveal { display: none; }
+h1, h2, h3, h4 {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  color: var(--texto);
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--primario);
+}
+
+hr {
+  border-color: var(--acento);
+  opacity: 1;
+}
+
+/* Menú */
+.navbar {
+  background: var(--menu);
+  border-bottom: 3px solid var(--acento);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--texto-menu);
+}
+
+.navbar-brand:hover {
+  color: var(--texto-menu);
+}
+
+.navbar-brand img {
+  width: 40px;
+  height: 40px;
+}
+
+.navbar .navbar-nav .nav-link {
+  white-space: nowrap;
+  font-size: .92rem;
+  padding-left: .45rem;
+  padding-right: .45rem;
+  color: var(--texto-menu);
+  opacity: .85;
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link:focus {
+  color: var(--texto-menu);
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-color: var(--acento);
+  text-underline-offset: 6px;
+}
+
+.navbar-toggler {
+  border-color: var(--acento);
+}
+
+/* Botón para cambiar entre modo claro y oscuro */
+.boton-tema {
+  background: transparent;
+  color: var(--texto-menu);
+  border: 1px solid var(--acento);
+  border-radius: 0;
+  padding: 6px 12px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.boton-tema:hover {
+  background: var(--acento);
+  color: var(--menu);
+}
+
+/* Las imágenes cambian según el modo */
+.solo-noche {
+  display: none;
+}
+
+[data-bs-theme=dark] .solo-dia {
+  display: none;
+}
+
+[data-bs-theme=dark] .solo-noche {
+  display: inline-block;
+}
+
+/* Botones */
+.btn {
+  border-radius: 0;
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--primario);
+  border-color: var(--primario);
+  color: var(--texto-primario);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--primario-hover);
+  border-color: var(--primario-hover);
+  color: var(--texto-primario);
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--acento);
+  color: var(--texto);
+}
+
+.btn-secondary:hover {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #14231f;
+}
+
+/* Botones de filtro: el seleccionado va relleno */
+.btn-dark {
+  background: var(--primario);
+  border-color: var(--primario);
+  color: var(--texto-primario);
+}
+
+.btn-outline-dark {
+  border-color: var(--borde);
+  color: var(--texto);
+}
+
+.btn-outline-dark:hover {
+  background: var(--fondo-suave);
+  border-color: var(--acento);
+  color: var(--texto);
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 .2rem var(--acento);
+}
+
+/* Tablas */
+.table {
+  --bs-table-bg: var(--tarjeta);
+  color: var(--texto);
+  border-color: var(--borde);
+  border-top: 3px solid var(--primario);
+}
+
+.table thead th {
+  font-family: var(--fuente-texto);
+  font-size: .85rem;
+  color: var(--texto-suave);
+  background: var(--fondo-suave);
+}
+
+.table tbody tr:hover > * {
+  --bs-table-accent-bg: var(--fondo-suave);
+}
+
+/* Formularios */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--tarjeta);
+  color: var(--texto);
+  border-color: var(--borde);
+  border-radius: 0;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--tarjeta);
+  color: var(--texto);
+  border-color: var(--acento);
+  box-shadow: 0 0 0 .2rem rgba(184, 151, 90, .35);
+}
+
+.form-control:disabled {
+  background-color: var(--fondo-suave);
+}
+
+input[type=radio] {
+  accent-color: var(--primario);
+}
+
+/* Oculta el botón de Edge para ver la contraseña */
+input[type="password"]::-ms-reveal {
+  display: none;
+}
+
+.alert {
+  border-radius: 0;
+}
+
+/* Inicio de sesión: centrado en la pantalla con un marco leve */
+.login-centro {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-caja {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-top: 3px solid var(--acento);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
+  text-align: center;
+}
+
+.login-caja form {
+  text-align: left;
+}
+
+.login-caja h1 {
+  font-size: 2.2rem;
+  margin-bottom: .25rem;
+}
+
+.login-logo {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+}
+
+/* Pantalla de inicio */
+.portada {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  background: var(--fondo-suave);
+  border-top: 3px solid var(--acento);
+  border-bottom: 3px solid var(--acento);
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.portada img {
+  width: 100%;
+  height: auto;
+}
+
+.portada h1 {
+  font-size: 3rem;
+  line-height: 1.05;
+}
+
+.portada p {
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+}
+
+.modulos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.modulos a {
+  display: block;
+  padding: 16px;
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--acento);
+  background: var(--tarjeta);
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.modulos a:hover {
+  border-color: var(--primario);
+  border-left-color: var(--primario);
+}
+
+/* Acerca de */
+.acerca {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.acerca img {
+  width: 100%;
+  height: auto;
+}
+
+.acerca dt {
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+/* Pie de página */
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+  background: var(--menu);
+  color: var(--texto-menu);
+  border-top: 3px solid var(--acento);
+}
+
+/* En pantallas angostas las tablas se desplazan dentro de su espacio */
+@media (max-width: 1100px) {
+  .table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .portada,
+  .acerca {
+    grid-template-columns: 1fr;
+  }
+
+  .acerca img {
+    max-width: 160px;
+  }
+
+  .portada h1 {
+    font-size: 2.2rem;
+  }
+}

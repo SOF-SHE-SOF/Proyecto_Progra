@@ -1,31 +1,50 @@
 @model ProyectoProgra.Models.Usuario
+
 @{
-    ViewData["Title"] = "Iniciar sesión";
+    ViewData["Title"] = "Inicio de sesión";
 }
 
-@* Como en Zara4, se oculta el menú; important prevalece sobre la clase de Bootstrap que lo muestra en pantallas grandes. *@
+<!-- Se oculta el menú hasta que el usuario ingrese -->
 <script>
-    document.getElementById("menu").style.setProperty("display", "none", "important");
+    var menu = document.getElementById("menu");
+    menu.style.setProperty("display", "none", "important");
+    document.querySelector(".navbar-toggler").style.display = "none";
 </script>
-<h2>Iniciar sesión</h2>
-@* El formulario solicita la cédula y la contraseña para validar el ingreso. *@
-<form asp-action="Login" method="post">
-    <div asp-validation-summary="All" class="text-danger"></div>
-    <div class="mb-3">
-        <label asp-for="Cedula" class="form-label"></label>
-        <input asp-for="Cedula" type="number" min="1" max="9223372036854775807"
-               step="1" class="form-control" required />
-        <span asp-validation-for="Cedula" class="text-danger"></span>
+
+<!-- El formulario queda en el centro de la pantalla, dentro de un marco -->
+<div class="login-centro">
+    <div class="login-caja">
+        <img src="~/img/sello-dia.svg" class="solo-dia login-logo" alt="Logo" />
+        <img src="~/img/sello-noche.svg" class="solo-noche login-logo" alt="Logo" />
+        <h1>Inicio de sesión</h1>
+        <h4>Datos del usuario</h4>
+        <hr />
+        <form asp-action="Login">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Cedula" class="control-label"></label>
+                <input asp-for="Cedula" type="text" class="form-control" />
+                <span asp-validation-for="Cedula" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Contrasena" class="control-label"></label>
+                <input asp-for="Contrasena" type="password" class="form-control" />
+                <span asp-validation-for="Contrasena" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Aceptar" class="btn btn-primary" />
+                <input type="reset" value="Cancelar" class="btn btn-secondary" />
+            </div>
+        </form>
+
+        @if (!string.IsNullOrEmpty(ViewBag.Error))
+        {
+            <p class="text-danger mb-0">@ViewBag.Error</p>
+        }
     </div>
-    <div class="mb-3">
-        <label asp-for="Contrasena" class="form-label"></label>
-        <input asp-for="Contrasena" type="password" class="form-control" />
-        <span asp-validation-for="Contrasena" class="text-danger"></span>
-    </div>
-    <button type="submit" class="btn btn-primary">Ingresar</button>
-    <button type="submit" form="cancelar-login" class="btn btn-secondary">Cancelar</button>
-</form>
-<form id="cancelar-login" action="@Url.Action("Login", "Usuario")" method="get"></form>
+</div>
+
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }

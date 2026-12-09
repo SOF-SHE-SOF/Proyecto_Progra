@@ -1,48 +1,63 @@
 @model ProyectoProgra.Models.Usuario
+
 @{
-    ViewData["Title"] = "Editar usuario";
+    ViewData["Title"] = "Actualizar usuario";
 }
 
-<h1>Editar usuario</h1>
-@* La cédula oculta identifica el registro; no se muestra la contraseña. *@
-<form asp-action="Edit" asp-route-id="@Model.Cedula" method="post">
-    <div asp-validation-summary="All" class="text-danger"></div>
-    <input asp-for="Cedula" type="hidden" />
-    <div class="mb-3">
-        <label asp-for="Nombre" class="form-label"></label>
-        <input asp-for="Nombre" class="form-control" />
-        <span asp-validation-for="Nombre" class="text-danger"></span>
+<h1>Actualizar usuario</h1>
+
+<h4>Datos del usuario</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <!-- La cédula no se puede cambiar y la contraseña se cambia en "Cambiar contraseña" -->
+            <input type="hidden" asp-for="Cedula" />
+            <div class="form-group">
+                <label asp-for="Cedula" class="control-label"></label>
+                <input value="@Model.Cedula" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Cargo" class="control-label"></label>
+                <select asp-for="Cargo" class="form-control">
+                    <option value="">Seleccione una opción</option>
+                    <option value="Administrador">Administrador</option>
+                    <option value="Cuidador">Cuidador</option>
+                    <option value="Inspector">Inspector</option>
+                </select>
+                <span asp-validation-for="Cargo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaRegistro" class="control-label"></label>
+                <input asp-for="FechaRegistro" type="date" class="form-control" />
+                <span asp-validation-for="FechaRegistro" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Estado" class="control-label"></label>
+                <br />
+                <input type="radio" asp-for="Estado" value="Activo" /> Activo
+                <input type="radio" asp-for="Estado" value="Inactivo" /> Inactivo
+                <br />
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Aceptar" class="btn btn-primary" />
+                <input type="reset" value="Cancelar" class="btn btn-secondary" />
+            </div>
+        </form>
     </div>
-    <div class="mb-3">
-        <label asp-for="Cargo" class="form-label"></label>
-        <select asp-for="Cargo" class="form-select">
-            <option value="">Seleccione un cargo</option>
-            <option>Administrador</option>
-            <option>Cuidador</option>
-            <option>Inspector</option>
-        </select>
-        <span asp-validation-for="Cargo" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="FechaRegistro" class="form-label"></label>
-        <input asp-for="FechaRegistro" type="date" class="form-control" />
-        <span asp-validation-for="FechaRegistro" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Estado" class="form-label"></label>
-        <select asp-for="Estado" class="form-select">
-            <option value="">Seleccione un estado</option>
-            <option>Activo</option>
-            <option>Inactivo</option>
-        </select>
-        <span asp-validation-for="Estado" class="text-danger"></span>
-    </div>
-    <button type="submit" class="btn btn-primary">Guardar</button>
-    <button type="reset" class="btn btn-secondary">Cancelar</button>
-</form>
+</div>
+
 <div>
     <a asp-action="Index">Volver a la lista</a>
 </div>
+
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }

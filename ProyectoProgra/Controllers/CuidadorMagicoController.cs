@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
+using ProyectoProgra.Filtros;
 using ProyectoProgra.Models;
 using ProyectoProgra.Services;
 
 namespace ProyectoProgra.Controllers
 {
+    [ValidarSesion]
     public class CuidadorMagicoController : Controller
     {
         private Service service;
@@ -108,8 +110,9 @@ namespace ProyectoProgra.Controllers
                 service.eliminarCuidador(cuidadorEliminado);
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                TempData["Error"] = ex.Message;
                 return RedirectToAction("Index");
             }
         }

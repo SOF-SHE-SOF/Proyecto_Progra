@@ -1,54 +1,75 @@
 @model IEnumerable<ProyectoProgra.Models.Usuario>
+
 @{
     ViewData["Title"] = "Usuarios";
 }
 
 <h1>Usuarios</h1>
-<p><a asp-action="Create" class="btn btn-primary">Agregar usuario</a></p>
 
-@* Los filtros se envían a Index para consultar los usuarios que coinciden. *@
-<form asp-action="Index" method="get" class="row g-3 mb-3">
-    <div class="col-md-4">
-        <label for="nombre" class="form-label">Nombre</label>
-        <input id="nombre" name="nombre" class="form-control" />
+<p>
+    <a asp-action="Create" class="btn btn-primary">Agregar usuario</a>
+</p>
+
+<form asp-action="Index" method="get" class="row">
+    <div class="form-group col-md-4">
+        <label class="control-label">Nombre</label>
+        <input name="nombre" value="@ViewBag.Nombre" class="form-control" />
     </div>
-    <div class="col-md-3">
-        <label for="cargo" class="form-label">Cargo</label>
-        <select id="cargo" name="cargo" class="form-select">
+    <div class="form-group col-md-3">
+        <label class="control-label">Cargo</label>
+        <select name="cargo" class="form-control">
             <option value="">Todos</option>
-            <option value="Administrador">Administrador</option>
-            <option value="Cuidador">Cuidador</option>
-            <option value="Inspector">Inspector</option>
+            <option value="Administrador" selected="@(ViewBag.Cargo == "Administrador")">Administrador</option>
+            <option value="Cuidador" selected="@(ViewBag.Cargo == "Cuidador")">Cuidador</option>
+            <option value="Inspector" selected="@(ViewBag.Cargo == "Inspector")">Inspector</option>
         </select>
     </div>
-    <div class="col-md-3">
-        <label for="estado" class="form-label">Estado</label>
-        <select id="estado" name="estado" class="form-select">
+    <div class="form-group col-md-3">
+        <label class="control-label">Estado</label>
+        <select name="estado" class="form-control">
             <option value="">Todos</option>
-            <option value="Activo">Activo</option>
-            <option value="Inactivo">Inactivo</option>
+            <option value="Activo" selected="@(ViewBag.Estado == "Activo")">Activo</option>
+            <option value="Inactivo" selected="@(ViewBag.Estado == "Inactivo")">Inactivo</option>
         </select>
     </div>
-    <div class="col-md-2 align-self-end"><button type="submit" class="btn btn-primary">Filtrar</button></div>
+    <div class="form-group col-md-2 align-self-end">
+        <input type="submit" value="Filtrar" class="btn btn-dark" />
+        <a asp-action="Index" class="btn btn-outline-dark">Todos</a>
+    </div>
 </form>
 
-@* La lista omite la contraseña y enlaza las operaciones del usuario seleccionado. *@
-    <table class="table">
-        <thead><tr><th>Cédula</th><th>Nombre</th><th>Cargo</th><th>Fecha de registro</th><th>Estado</th><th>Acciones</th></tr></thead>
-        <tbody>
-        @foreach (var usuario in Model)
+<!-- La contraseña no se muestra en la lista -->
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Cedula)</th>
+            <th>@Html.DisplayNameFor(model => model.Nombre)</th>
+            <th>@Html.DisplayNameFor(model => model.Cargo)</th>
+            <th>@Html.DisplayNameFor(model => model.FechaRegistro)</th>
+            <th>@Html.DisplayNameFor(model => model.Estado)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
         {
             <tr>
-                <td>@usuario.Cedula</td>
-                <td>@usuario.Nombre</td>
-                <td>@usuario.Cargo</td>
-                <td>@Html.DisplayFor(modelItem => usuario.FechaRegistro)</td>
-                <td>@usuario.Estado</td>
+                <td>@Html.DisplayFor(model => item.Cedula)</td>
+                <td>@Html.DisplayFor(model => item.Nombre)</td>
+                <td>@Html.DisplayFor(model => item.Cargo)</td>
+                <td>@item.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                <td>@Html.DisplayFor(model => item.Estado)</td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@usuario.Cedula">Actualizar</a> |
-                    <a asp-action="Delete" asp-route-id="@usuario.Cedula">Eliminar</a>
+                    <a asp-action="Edit" asp-route-id="@item.Cedula">Actualizar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Cedula"
+                       onclick="return confirm('¿Seguro que desea eliminar el usuario @item.Nombre?');">Eliminar</a>
                 </td>
             </tr>
         }
-        </tbody>
-    </table>
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p>No hay usuarios registrados.</p>
+}

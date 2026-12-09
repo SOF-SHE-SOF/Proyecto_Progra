@@ -7,6 +7,11 @@
 
 <h1>Cuidadores mágicos</h1>
 
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
 <p>
     <a asp-action="Create" class="btn btn-primary">Agregar cuidador</a>
 </p>

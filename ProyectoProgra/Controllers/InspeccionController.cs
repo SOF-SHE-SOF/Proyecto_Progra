@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using ProyectoProgra.Filtros;
 using ProyectoProgra.Models;
 using ProyectoProgra.Services;
 
 namespace ProyectoProgra.Controllers
 {
+    [ValidarSesion]
     public class InspeccionController : Controller
     {
         private Service service;

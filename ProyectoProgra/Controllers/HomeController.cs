@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using ProyectoProgra.Filtros;
 using ProyectoProgra.Models;
 
 namespace ProyectoProgra.Controllers
@@ -13,11 +14,13 @@ namespace ProyectoProgra.Controllers
             _logger = logger;
         }
 
+        [ValidarSesion]
         public IActionResult Index()
         {
             return View();
         }
 
+        [ValidarSesion]
         public IActionResult AcercaDe()
         {
             return View();
