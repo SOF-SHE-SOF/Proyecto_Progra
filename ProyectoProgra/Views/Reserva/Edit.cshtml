@@ -1,0 +1,69 @@
+@model ProyectoProgra.Models.Reserva
+
+@{
+    ViewData["Title"] = "Actualizar reserva";
+}
+
+<h1>Actualizar reserva</h1>
+
+<h4>Datos de la reserva @Model.IdReserva</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdReserva" />
+            <div class="form-group">
+                <label asp-for="NombreReserva" class="control-label"></label>
+                <input asp-for="NombreReserva" class="form-control" />
+                <span asp-validation-for="NombreReserva" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TipoHabitat" class="control-label"></label>
+                <select asp-for="TipoHabitat" class="form-control">
+                    <option value="">Seleccione una opción</option>
+                    <option value="Bosque protegido">Bosque protegido</option>
+                    <option value="Reserva acuática">Reserva acuática</option>
+                    <option value="Santuario de montaña">Santuario de montaña</option>
+                    <option value="Desierto mágico">Desierto mágico</option>
+                </select>
+                <span asp-validation-for="TipoHabitat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NivelProteccion" class="control-label"></label>
+                <select asp-for="NivelProteccion" class="form-control">
+                    <option value="">Seleccione una opción</option>
+                    <option value="Básico">Básico</option>
+                    <option value="Reforzado">Reforzado</option>
+                    <option value="Máximo">Máximo</option>
+                </select>
+                <span asp-validation-for="NivelProteccion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Ubicacion" class="control-label"></label>
+                <input asp-for="Ubicacion" class="form-control" />
+                <span asp-validation-for="Ubicacion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BarrerasMagicas" class="control-label"></label>
+                <br />
+                <input type="radio" asp-for="BarrerasMagicas" value="Sí" /> Sí
+                <input type="radio" asp-for="BarrerasMagicas" value="No" /> No
+                <br />
+                <span asp-validation-for="BarrerasMagicas" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Aceptar" class="btn btn-primary" />
+                <input type="reset" value="Cancelar" class="btn btn-secondary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Volver a la lista</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

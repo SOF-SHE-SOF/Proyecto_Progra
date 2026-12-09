@@ -1,0 +1,57 @@
+@model IEnumerable<ProyectoProgra.Models.Inspeccion>
+
+@{
+    ViewData["Title"] = "Inspecciones";
+    var estados = new List<string> { "Programada", "Realizada", "Cancelada" };
+}
+
+<h1>Inspecciones</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Agregar inspección</a>
+</p>
+
+<p>
+    Filtrar por estado:
+    <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(ViewBag.Estado) ? "btn-dark" : "btn-outline-dark")">Todos</a>
+    @foreach (var estado in estados)
+    {
+        <a asp-action="Index" asp-route-estado="@estado"
+           class="btn btn-sm @(ViewBag.Estado == estado ? "btn-dark" : "btn-outline-dark")">@estado</a>
+    }
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.IdInspeccion)</th>
+            <th>@Html.DisplayNameFor(model => model.Fecha)</th>
+            <th>@Html.DisplayNameFor(model => model.Estado)</th>
+            <th>@Html.DisplayNameFor(model => model.ReservaMagica)</th>
+            <th>@Html.DisplayNameFor(model => model.Observaciones)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(model => item.IdInspeccion)</td>
+                <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+                <td>@Html.DisplayFor(model => item.Estado)</td>
+                <td>@Html.DisplayFor(model => item.ReservaMagica)</td>
+                <td>@Html.DisplayFor(model => item.Observaciones)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdInspeccion">Actualizar</a> |
+                    <a asp-action="Delete" asp-route-id="@item.IdInspeccion"
+                       onclick="return confirm('¿Seguro que desea eliminar la inspección @item.IdInspeccion?');">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p>No hay inspecciones registradas.</p>
+}
