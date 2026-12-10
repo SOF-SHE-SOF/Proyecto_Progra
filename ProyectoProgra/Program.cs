@@ -4,7 +4,18 @@ System.Data.Common.DbProviderFactories.RegisterFactory("System.Data.SqlClient", 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    // Mensajes de validación del servidor en español.
+    options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(
+        campo => $"El campo {campo} debe ser un número.");
+    options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(
+        valor => $"El valor '{valor}' no puede estar vacío.");
+    options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor(
+        (valor, campo) => $"El valor '{valor}' no es válido para {campo}.");
+    options.ModelBindingMessageProvider.SetValueIsInvalidAccessor(
+        valor => $"El valor '{valor}' no es válido.");
+});
 
 // Sesión: guarda la cédula del usuario que inició sesión
 builder.Services.AddSession();
