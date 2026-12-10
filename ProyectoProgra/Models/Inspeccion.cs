@@ -18,20 +18,20 @@ namespace ProyectoProgra.Models
 
         public Inspeccion(string idInspeccion, DateTime fecha, string estado, string reservaMagica, string observaciones)
         {
-            this.idInspeccion = idInspeccion;
+            this.IdInspeccion = idInspeccion;
             this.Fecha = fecha;
-            this.estado = estado;
-            this.reservaMagica = reservaMagica;
-            this.observaciones = observaciones;
+            this.Estado = estado;
+            this.ReservaMagica = reservaMagica;
+            this.Observaciones = observaciones;
         }
 
         public Inspeccion()
         {
-            this.idInspeccion = "";
+            this.IdInspeccion = "";
             this.Fecha = DateTime.Today;
-            this.estado = "";
-            this.reservaMagica = "";
-            this.observaciones = "";
+            this.Estado = "";
+            this.ReservaMagica = "";
+            this.Observaciones = "";
         }
 
         // Lo genera el sistema (INS-01, INS-02...), nunca se pide en el formulario

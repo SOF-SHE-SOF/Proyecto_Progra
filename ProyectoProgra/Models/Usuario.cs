@@ -25,25 +25,25 @@ namespace ProyectoProgra.Models
         public Usuario(string cedula, string nombre, string cargo, DateTime fechaRegistro, string estado,
                        string contrasena, string confirmacionContrasena)
         {
-            this.cedula = cedula;
-            this.nombre = nombre;
-            this.cargo = cargo;
+            this.Cedula = cedula;
+            this.Nombre = nombre;
+            this.Cargo = cargo;
             this.FechaRegistro = fechaRegistro;
-            this.estado = estado;
-            this.contrasena = contrasena;
-            this.confirmacionContrasena = confirmacionContrasena;
+            this.Estado = estado;
+            this.Contrasena = contrasena;
+            this.ConfirmacionContrasena = confirmacionContrasena;
         }
 
         // Inicializa los campos para que MVC pueda construir el modelo del formulario.
         public Usuario()
         {
-            this.cedula = "";
-            this.nombre = "";
-            this.cargo = "";
+            this.Cedula = "";
+            this.Nombre = "";
+            this.Cargo = "";
             this.FechaRegistro = DateTime.Today;
-            this.estado = "";
-            this.contrasena = "";
-            this.confirmacionContrasena = "";
+            this.Estado = "";
+            this.Contrasena = "";
+            this.ConfirmacionContrasena = "";
         }
 
         // La cédula es el usuario para iniciar sesión

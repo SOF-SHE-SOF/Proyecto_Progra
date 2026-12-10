@@ -11,13 +11,13 @@ namespace ProyectoProgra.Models
                                  string nivelDocilidad)
             : base(idCriatura, nombre, nivelExtincion, "Doméstica", costoBaseAtencion, tipoAlimentacion, nivelAdaptacion, reservaMagica, cuidadorAsignado)
         {
-            this.nivelDocilidad = nivelDocilidad;
+            this.NivelDocilidad = nivelDocilidad;
         }
 
         public CriaturaDomestica() : base()
         {
             this.Categoria = "Doméstica";
-            this.nivelDocilidad = "";
+            this.NivelDocilidad = "";
         }
 
         [Display(Name = "Nivel de docilidad")]

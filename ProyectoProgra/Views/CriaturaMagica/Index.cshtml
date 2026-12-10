@@ -66,7 +66,8 @@
                 <td>@detalle</td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@item.IdCriatura">Actualizar</a> |
-                    <a asp-action="Delete" asp-route-id="@item.IdCriatura">Eliminar</a>
+                    <a asp-action="Delete" asp-route-id="@item.IdCriatura"
+                       onclick="return confirm('¿Seguro que desea eliminar la criatura @item.Nombre?');">Eliminar</a>
                 </td>
             </tr>
         }

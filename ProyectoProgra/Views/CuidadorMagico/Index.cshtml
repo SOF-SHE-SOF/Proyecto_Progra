@@ -48,7 +48,8 @@
                 <td>@Html.DisplayFor(model => item.NivelCertificacion)</td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@item.IdCuidador">Actualizar</a> |
-                    <a asp-action="Delete" asp-route-id="@item.IdCuidador">Eliminar</a>
+                    <a asp-action="Delete" asp-route-id="@item.IdCuidador"
+                       onclick="return confirm('¿Seguro que desea eliminar el cuidador @item.Nombre?');">Eliminar</a>
                 </td>
             </tr>
         }

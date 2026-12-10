@@ -104,6 +104,9 @@ namespace ProyectoProgra.Services
         #region Metodos del cuidador magico
         public void agregarCuidador(CuidadorMagico cuidador)
         {
+            // El nombre no se puede repetir porque las criaturas lo usan
+            if (cuidadores.Any(c => c.Nombre == cuidador.Nombre))
+                throw new Exception("Ya existe un cuidador con ese nombre");
             cuidador.IdCuidador = generarIdCuidador();
             cuidadores.Add(cuidador);
             SaveChanges();
@@ -140,6 +143,8 @@ namespace ProyectoProgra.Services
             var cuidadorBuscado = cuidadores.FirstOrDefault(c => c.IdCuidador == cuidador.IdCuidador);
             if (cuidadorBuscado != null)
             {
+                if (cuidadores.Any(c => c.Nombre == cuidador.Nombre && c.IdCuidador != cuidador.IdCuidador))
+                    throw new Exception("Ya existe un cuidador con ese nombre");
                 // El IdCuidador nunca se actualiza, solo se usa para buscar el registro
                 // Si cambia el nombre, se cambia también en las criaturas que tiene asignadas
                 foreach (var criatura in criaturas.Where(c => c.CuidadorAsignado == cuidadorBuscado.Nombre).ToList())

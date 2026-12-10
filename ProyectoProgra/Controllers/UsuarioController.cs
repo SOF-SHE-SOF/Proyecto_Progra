@@ -149,6 +149,9 @@ namespace ProyectoProgra.Controllers
                 // La contraseña no se actualiza aquí, se cambia en "Cambiar contraseña"
                 ModelState.Remove("Contrasena");
                 ModelState.Remove("ConfirmacionContrasena");
+                // El usuario que inició sesión no se puede poner inactivo a sí mismo
+                if (usuario.Cedula == HttpContext.Session.GetString("Usuario") && usuario.Estado == "Inactivo")
+                    throw new Exception("No puede poner inactivo el usuario con el que inició sesión");
                 if (ModelState.IsValid)
                 {
                     service.actualizarUsuario(usuario);
@@ -170,12 +173,16 @@ namespace ProyectoProgra.Controllers
         {
             try
             {
+                // El usuario que inició sesión no se puede eliminar a sí mismo
+                if (id == HttpContext.Session.GetString("Usuario"))
+                    throw new Exception("No puede eliminar el usuario con el que inició sesión");
                 var usuarioEliminado = service.buscarUsuario(id);
                 service.eliminarUsuario(usuarioEliminado);
                 return RedirectToAction("Index");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                TempData["Error"] = ex.Message;
                 return RedirectToAction("Index");
             }
         }

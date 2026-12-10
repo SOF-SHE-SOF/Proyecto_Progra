@@ -11,13 +11,13 @@ namespace ProyectoProgra.Models
                                string regionOrigen)
             : base(idCriatura, nombre, nivelExtincion, "Salvaje", costoBaseAtencion, tipoAlimentacion, nivelAdaptacion, reservaMagica, cuidadorAsignado)
         {
-            this.regionOrigen = regionOrigen;
+            this.RegionOrigen = regionOrigen;
         }
 
         public CriaturaSalvaje() : base()
         {
             this.Categoria = "Salvaje";
-            this.regionOrigen = "";
+            this.RegionOrigen = "";
         }
 
     

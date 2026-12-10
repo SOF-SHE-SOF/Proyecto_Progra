@@ -18,20 +18,20 @@ namespace ProyectoProgra.Models
 
         public CuidadorMagico(string idCuidador, string nombre, string especialidad, int aniosExperiencia, string nivelCertificacion)
         {
-            this.idCuidador = idCuidador;
-            this.nombre = nombre;
-            this.especialidad = especialidad;
+            this.IdCuidador = idCuidador;
+            this.Nombre = nombre;
+            this.Especialidad = especialidad;
             this.AniosExperiencia = aniosExperiencia;
-            this.nivelCertificacion = nivelCertificacion;
+            this.NivelCertificacion = nivelCertificacion;
         }
 
         public CuidadorMagico()
         {
-            this.idCuidador = "";
-            this.nombre = "";
-            this.especialidad = "";
+            this.IdCuidador = "";
+            this.Nombre = "";
+            this.Especialidad = "";
             this.AniosExperiencia = 0;
-            this.nivelCertificacion = "";
+            this.NivelCertificacion = "";
         }
 
         // Lo genera el sistema (CM-01, CM-02...), nunca se pide en el formulario

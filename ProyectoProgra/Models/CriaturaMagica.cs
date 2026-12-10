@@ -31,29 +31,29 @@ namespace ProyectoProgra.Models
         public CriaturaMagica(string idCriatura, string nombre, string nivelExtincion, string categoria, double costoBaseAtencion,
                               string tipoAlimentacion, int nivelAdaptacion, string reservaMagica, string cuidadorAsignado)
         {
-            this.idCriatura = idCriatura;
-            this.nombre = nombre;
-            this.nivelExtincion = nivelExtincion;
-            this.categoria = categoria;
+            this.IdCriatura = idCriatura;
+            this.Nombre = nombre;
+            this.NivelExtincion = nivelExtincion;
+            this.Categoria = categoria;
             this.CostoBaseAtencion = costoBaseAtencion;
-            this.tipoAlimentacion = tipoAlimentacion;
+            this.TipoAlimentacion = tipoAlimentacion;
             this.NivelAdaptacion = nivelAdaptacion;
-            this.reservaMagica = reservaMagica;
-            this.cuidadorAsignado = cuidadorAsignado;
+            this.ReservaMagica = reservaMagica;
+            this.CuidadorAsignado = cuidadorAsignado;
             this.CostoAtencion = 0;
         }
 
         public CriaturaMagica()
         {
-            this.idCriatura = "";
-            this.nombre = "";
-            this.nivelExtincion = "";
-            this.categoria = "";
+            this.IdCriatura = "";
+            this.Nombre = "";
+            this.NivelExtincion = "";
+            this.Categoria = "";
             this.CostoBaseAtencion = 0;
-            this.tipoAlimentacion = "";
+            this.TipoAlimentacion = "";
             this.NivelAdaptacion = 1;
-            this.reservaMagica = "";
-            this.cuidadorAsignado = "";
+            this.ReservaMagica = "";
+            this.CuidadorAsignado = "";
             this.CostoAtencion = 0;
         }
 

@@ -11,13 +11,13 @@ namespace ProyectoProgra.Models
                                  string requierePermisoEspecial)
             : base(idCriatura, nombre, nivelExtincion, "Peligrosa", costoBaseAtencion, tipoAlimentacion, nivelAdaptacion, reservaMagica, cuidadorAsignado)
         {
-            this.requierePermisoEspecial = requierePermisoEspecial;
+            this.RequierePermisoEspecial = requierePermisoEspecial;
         }
 
         public CriaturaPeligrosa() : base()
         {
             this.Categoria = "Peligrosa";
-            this.requierePermisoEspecial = "";
+            this.RequierePermisoEspecial = "";
         }
 
         [Display(Name = "Requiere permiso especial")]

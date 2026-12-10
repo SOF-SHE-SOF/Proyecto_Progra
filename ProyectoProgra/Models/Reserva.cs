@@ -23,23 +23,23 @@ namespace ProyectoProgra.Models
         public Reserva(string idReserva, string nombreReserva, string tipoHabitat, string nivelProteccion,
                        string ubicacion, string barrerasMagicas)
         {
-            this.idReserva = idReserva;
-            this.nombreReserva = nombreReserva;
-            this.tipoHabitat = tipoHabitat;
-            this.nivelProteccion = nivelProteccion;
-            this.ubicacion = ubicacion;
-            this.barrerasMagicas = barrerasMagicas;
+            this.IdReserva = idReserva;
+            this.NombreReserva = nombreReserva;
+            this.TipoHabitat = tipoHabitat;
+            this.NivelProteccion = nivelProteccion;
+            this.Ubicacion = ubicacion;
+            this.BarrerasMagicas = barrerasMagicas;
             this.CostoConservacion = 0;
         }
 
         public Reserva()
         {
-            this.idReserva = "";
-            this.nombreReserva = "";
-            this.tipoHabitat = "";
-            this.nivelProteccion = "";
-            this.ubicacion = "";
-            this.barrerasMagicas = "";
+            this.IdReserva = "";
+            this.NombreReserva = "";
+            this.TipoHabitat = "";
+            this.NivelProteccion = "";
+            this.Ubicacion = "";
+            this.BarrerasMagicas = "";
             this.CostoConservacion = 0;
         }
 
