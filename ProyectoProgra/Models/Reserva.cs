@@ -6,40 +6,40 @@ namespace ProyectoProgra.Models
     [Table("Reserva")]
     public class Reserva
     {
-        private string? idReserva;
+        private string idReserva;
 
-        private string nombreReserva = "";
+        private string nombreReserva;
 
-        private string tipoHabitat = "";
+        private string tipoHabitat;
 
-        private string nivelProteccion = "";
+        private string nivelProteccion;
 
-        private string ubicacion = "";
+        private string ubicacion;
 
-        private string barrerasMagicas = "";
+        private string barrerasMagicas;
 
         private double costoConservacion;
 
         public Reserva(string idReserva, string nombreReserva, string tipoHabitat, string nivelProteccion,
                        string ubicacion, string barrerasMagicas)
         {
-            this.IdReserva = idReserva;
-            this.NombreReserva = nombreReserva;
-            this.TipoHabitat = tipoHabitat;
-            this.NivelProteccion = nivelProteccion;
-            this.Ubicacion = ubicacion;
-            this.BarrerasMagicas = barrerasMagicas;
+            this.idReserva = idReserva;
+            this.nombreReserva = nombreReserva;
+            this.tipoHabitat = tipoHabitat;
+            this.nivelProteccion = nivelProteccion;
+            this.ubicacion = ubicacion;
+            this.barrerasMagicas = barrerasMagicas;
             this.CostoConservacion = 0;
         }
 
         public Reserva()
         {
-            this.IdReserva = "";
-            this.NombreReserva = "";
-            this.TipoHabitat = "";
-            this.NivelProteccion = "";
-            this.Ubicacion = "";
-            this.BarrerasMagicas = "";
+            this.idReserva = "";
+            this.nombreReserva = "";
+            this.tipoHabitat = "";
+            this.nivelProteccion = "";
+            this.ubicacion = "";
+            this.barrerasMagicas = "";
             this.CostoConservacion = 0;
         }
 
@@ -47,7 +47,7 @@ namespace ProyectoProgra.Models
         [Key]
         [MaxLength(10)]
         [Display(Name = "Id reserva")]
-        public string? IdReserva { get => idReserva; set => idReserva = value; }
+        public string IdReserva { get => idReserva; set => idReserva = value; }
 
         [Display(Name = "Nombre de la reserva")]
         [MaxLength(100, ErrorMessage = "El nombre de la reserva no puede tener más de 100 caracteres")]

@@ -8,52 +8,52 @@ namespace ProyectoProgra.Models
     [Table("CriaturaMagica")]
     public class CriaturaMagica 
     {
-        private string? idCriatura;
+        private string idCriatura;
 
-        private string nombre = "";
+        private string nombre;
 
-        private string nivelExtincion = "";
+        private string nivelExtincion;
 
-        private string categoria = "";
+        private string categoria;
 
         private double costoBaseAtencion;
 
-        private string tipoAlimentacion = "";
+        private string tipoAlimentacion;
 
         private int nivelAdaptacion;
 
-        private string reservaMagica = "";
+        private string reservaMagica;
 
-        private string cuidadorAsignado = "";
+        private string cuidadorAsignado;
 
         private double costoAtencion;
 
         public CriaturaMagica(string idCriatura, string nombre, string nivelExtincion, string categoria, double costoBaseAtencion,
                               string tipoAlimentacion, int nivelAdaptacion, string reservaMagica, string cuidadorAsignado)
         {
-            this.IdCriatura = idCriatura;
-            this.Nombre = nombre;
-            this.NivelExtincion = nivelExtincion;
-            this.Categoria = categoria;
+            this.idCriatura = idCriatura;
+            this.nombre = nombre;
+            this.nivelExtincion = nivelExtincion;
+            this.categoria = categoria;
             this.CostoBaseAtencion = costoBaseAtencion;
-            this.TipoAlimentacion = tipoAlimentacion;
+            this.tipoAlimentacion = tipoAlimentacion;
             this.NivelAdaptacion = nivelAdaptacion;
-            this.ReservaMagica = reservaMagica;
-            this.CuidadorAsignado = cuidadorAsignado;
+            this.reservaMagica = reservaMagica;
+            this.cuidadorAsignado = cuidadorAsignado;
             this.CostoAtencion = 0;
         }
 
         public CriaturaMagica()
         {
-            this.IdCriatura = "";
-            this.Nombre = "";
-            this.NivelExtincion = "";
-            this.Categoria = "";
+            this.idCriatura = "";
+            this.nombre = "";
+            this.nivelExtincion = "";
+            this.categoria = "";
             this.CostoBaseAtencion = 0;
-            this.TipoAlimentacion = "";
+            this.tipoAlimentacion = "";
             this.NivelAdaptacion = 1;
-            this.ReservaMagica = "";
-            this.CuidadorAsignado = "";
+            this.reservaMagica = "";
+            this.cuidadorAsignado = "";
             this.CostoAtencion = 0;
         }
 
@@ -61,7 +61,7 @@ namespace ProyectoProgra.Models
         [Key]
         [MaxLength(10)]
         [Display(Name = "Id criatura")]
-        public string? IdCriatura { get => idCriatura; set => idCriatura = value; }
+        public string IdCriatura { get => idCriatura; set => idCriatura = value; }
 
         [MaxLength(100, ErrorMessage = "El nombre no puede tener más de 100 caracteres")]
         [Required(ErrorMessage = "Debe ingresar el nombre")]

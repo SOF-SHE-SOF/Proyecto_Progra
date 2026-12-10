@@ -6,39 +6,39 @@ namespace ProyectoProgra.Models
     [Table("CuidadorMagico")]
     public class CuidadorMagico
     {
-        private string? idCuidador;
+        private string idCuidador;
 
-        private string nombre = "";
+        private string nombre;
 
-        private string especialidad = "";
+        private string especialidad;
 
         private int aniosExperiencia;
 
-        private string nivelCertificacion = "";
+        private string nivelCertificacion;
 
         public CuidadorMagico(string idCuidador, string nombre, string especialidad, int aniosExperiencia, string nivelCertificacion)
         {
-            this.IdCuidador = idCuidador;
-            this.Nombre = nombre;
-            this.Especialidad = especialidad;
+            this.idCuidador = idCuidador;
+            this.nombre = nombre;
+            this.especialidad = especialidad;
             this.AniosExperiencia = aniosExperiencia;
-            this.NivelCertificacion = nivelCertificacion;
+            this.nivelCertificacion = nivelCertificacion;
         }
 
         public CuidadorMagico()
         {
-            this.IdCuidador = "";
-            this.Nombre = "";
-            this.Especialidad = "";
+            this.idCuidador = "";
+            this.nombre = "";
+            this.especialidad = "";
             this.AniosExperiencia = 0;
-            this.NivelCertificacion = "";
+            this.nivelCertificacion = "";
         }
 
         // Lo genera el sistema (CM-01, CM-02...), nunca se pide en el formulario
         [Key]
         [MaxLength(10)]
         [Display(Name = "Id cuidador")]
-        public string? IdCuidador { get => idCuidador; set => idCuidador = value; }
+        public string IdCuidador { get => idCuidador; set => idCuidador = value; }
 
         [MaxLength(100, ErrorMessage = "El nombre no puede tener más de 100 caracteres")]
         [Required(ErrorMessage = "Debe ingresar el nombre")]
