@@ -4,20 +4,20 @@ namespace ProyectoProgra.Models
 {
     public class CriaturaDomestica : CriaturaMagica
     {
-        private string nivelDocilidad = "";
+        private string nivelDocilidad;
 
         public CriaturaDomestica(string idCriatura, string nombre, string nivelExtincion, double costoBaseAtencion,
                                  string tipoAlimentacion, int nivelAdaptacion, string reservaMagica, string cuidadorAsignado,
                                  string nivelDocilidad)
             : base(idCriatura, nombre, nivelExtincion, "Doméstica", costoBaseAtencion, tipoAlimentacion, nivelAdaptacion, reservaMagica, cuidadorAsignado)
         {
-            this.NivelDocilidad = nivelDocilidad;
+            this.nivelDocilidad = nivelDocilidad;
         }
 
         public CriaturaDomestica() : base()
         {
             this.Categoria = "Doméstica";
-            this.NivelDocilidad = "";
+            this.nivelDocilidad = "";
         }
 
         [Display(Name = "Nivel de docilidad")]

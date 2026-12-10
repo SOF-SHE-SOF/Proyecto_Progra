@@ -6,32 +6,32 @@ namespace ProyectoProgra.Models
     [Table("Inspeccion")]
     public class Inspeccion
     {
-        private string idInspeccion = "";
+        private string idInspeccion;
 
         private DateTime fecha;
 
-        private string estado = "";
+        private string estado;
 
-        private string reservaMagica = "";
+        private string reservaMagica;
 
-        private string observaciones = "";
+        private string observaciones;
 
         public Inspeccion(string idInspeccion, DateTime fecha, string estado, string reservaMagica, string observaciones)
         {
-            this.IdInspeccion = idInspeccion;
+            this.idInspeccion = idInspeccion;
             this.Fecha = fecha;
-            this.Estado = estado;
-            this.ReservaMagica = reservaMagica;
-            this.Observaciones = observaciones;
+            this.estado = estado;
+            this.reservaMagica = reservaMagica;
+            this.observaciones = observaciones;
         }
 
         public Inspeccion()
         {
-            this.IdInspeccion = "";
+            this.idInspeccion = "";
             this.Fecha = DateTime.Today;
-            this.Estado = "";
-            this.ReservaMagica = "";
-            this.Observaciones = "";
+            this.estado = "";
+            this.reservaMagica = "";
+            this.observaciones = "";
         }
 
         // Lo genera el sistema (INS-01, INS-02...), nunca se pide en el formulario

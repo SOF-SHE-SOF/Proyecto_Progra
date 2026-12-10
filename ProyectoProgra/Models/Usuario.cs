@@ -7,43 +7,43 @@ namespace ProyectoProgra.Models
     [Table("Usuario")]
     public class Usuario
     {
-        private string cedula = "";
+        private string cedula;
 
-        private string nombre = "";
+        private string nombre;
 
-        private string cargo = "";
+        private string cargo;
 
         private DateTime fechaRegistro;
 
-        private string estado = "";
+        private string estado;
 
-        private string contrasena = "";
+        private string contrasena;
 
-        private string confirmacionContrasena = "";
+        private string confirmacionContrasena;
 
         // Permite crear un usuario con todos sus datos, incluidos los de prueba.
         public Usuario(string cedula, string nombre, string cargo, DateTime fechaRegistro, string estado,
                        string contrasena, string confirmacionContrasena)
         {
-            this.Cedula = cedula;
-            this.Nombre = nombre;
-            this.Cargo = cargo;
+            this.cedula = cedula;
+            this.nombre = nombre;
+            this.cargo = cargo;
             this.FechaRegistro = fechaRegistro;
-            this.Estado = estado;
-            this.Contrasena = contrasena;
-            this.ConfirmacionContrasena = confirmacionContrasena;
+            this.estado = estado;
+            this.contrasena = contrasena;
+            this.confirmacionContrasena = confirmacionContrasena;
         }
 
         // Inicializa los campos para que MVC pueda construir el modelo del formulario.
         public Usuario()
         {
-            this.Cedula = "";
-            this.Nombre = "";
-            this.Cargo = "";
+            this.cedula = "";
+            this.nombre = "";
+            this.cargo = "";
             this.FechaRegistro = DateTime.Today;
-            this.Estado = "";
-            this.Contrasena = "";
-            this.ConfirmacionContrasena = "";
+            this.estado = "";
+            this.contrasena = "";
+            this.confirmacionContrasena = "";
         }
 
         // La cédula es el usuario para iniciar sesión
