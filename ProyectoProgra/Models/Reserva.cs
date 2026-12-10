@@ -6,7 +6,7 @@ namespace ProyectoProgra.Models
     [Table("Reserva")]
     public class Reserva
     {
-        private string? idReserva;
+        private string idReserva = "";
 
         private string nombreReserva = "";
 
@@ -47,7 +47,7 @@ namespace ProyectoProgra.Models
         [Key]
         [MaxLength(10)]
         [Display(Name = "Id reserva")]
-        public string? IdReserva { get => idReserva; set => idReserva = value; }
+        public string IdReserva { get => idReserva; set => idReserva = value; }
 
         [Display(Name = "Nombre de la reserva")]
         [MaxLength(100, ErrorMessage = "El nombre de la reserva no puede tener más de 100 caracteres")]

@@ -8,7 +8,7 @@ namespace ProyectoProgra.Models
     [Table("CriaturaMagica")]
     public class CriaturaMagica 
     {
-        private string? idCriatura;
+        private string idCriatura = "";
 
         private string nombre = "";
 
@@ -61,7 +61,7 @@ namespace ProyectoProgra.Models
         [Key]
         [MaxLength(10)]
         [Display(Name = "Id criatura")]
-        public string? IdCriatura { get => idCriatura; set => idCriatura = value; }
+        public string IdCriatura { get => idCriatura; set => idCriatura = value; }
 
         [MaxLength(100, ErrorMessage = "El nombre no puede tener más de 100 caracteres")]
         [Required(ErrorMessage = "Debe ingresar el nombre")]

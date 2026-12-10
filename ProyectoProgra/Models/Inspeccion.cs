@@ -6,7 +6,7 @@ namespace ProyectoProgra.Models
     [Table("Inspeccion")]
     public class Inspeccion
     {
-        private string? idInspeccion;
+        private string idInspeccion = "";
 
         private DateTime fecha;
 
@@ -38,7 +38,7 @@ namespace ProyectoProgra.Models
         [Key]
         [MaxLength(10)]
         [Display(Name = "Id inspección")]
-        public string? IdInspeccion { get => idInspeccion; set => idInspeccion = value; }
+        public string IdInspeccion { get => idInspeccion; set => idInspeccion = value; }
 
         [DataType(DataType.Date)]
         [Required(ErrorMessage = "Debe ingresar la fecha")]

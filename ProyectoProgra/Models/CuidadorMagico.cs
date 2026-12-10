@@ -6,7 +6,7 @@ namespace ProyectoProgra.Models
     [Table("CuidadorMagico")]
     public class CuidadorMagico
     {
-        private string? idCuidador;
+        private string idCuidador = "";
 
         private string nombre = "";
 
@@ -38,7 +38,7 @@ namespace ProyectoProgra.Models
         [Key]
         [MaxLength(10)]
         [Display(Name = "Id cuidador")]
-        public string? IdCuidador { get => idCuidador; set => idCuidador = value; }
+        public string IdCuidador { get => idCuidador; set => idCuidador = value; }
 
         [MaxLength(100, ErrorMessage = "El nombre no puede tener más de 100 caracteres")]
         [Required(ErrorMessage = "Debe ingresar el nombre")]
